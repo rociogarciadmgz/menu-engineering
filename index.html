@@ -845,7 +845,7 @@ const dict = {
     set_target:"Food cost objetivo", set_target_hint:"Porcentaje del precio sin IVA para materia prima. Sirve para sugerir precios y el coste máximo de cada plato.",
     btn_sample:"Cargar ejemplo", btn_import:"Importar CSV", btn_export:"Exportar CSV", btn_clear:"Vaciar carta",
     col_name:"Plato", col_section:"Sección", col_price:"Precio", col_cost:"Coste", col_units:"Uds.", col_margin:"Margen u.", col_fc:"Food cost",
-    ph_name:"Ej.: hamburguesa clásica", ph_section:"Ej.: principales",
+    ph_name:"Ej.: steak tartar de vaca vieja", ph_section:"Ej.: para compartir",
     btn_add:"Añadir plato", btn_calc:"Calcular análisis", a_dup:"Duplicar plato", a_del:"Eliminar plato",
     tot_dishes:"Platos", tot_rev:"Ingresos", tot_margin:"Margen total", tot_fc:"Food cost medio",
     err_none:"Añade al menos un plato con nombre.",
@@ -988,7 +988,7 @@ const dict = {
     set_target:"Target food cost", set_target_hint:"Share of the price without VAT spent on ingredients. Used to suggest prices and the maximum cost of each dish.",
     btn_sample:"Load example", btn_import:"Import CSV", btn_export:"Export CSV", btn_clear:"Clear menu",
     col_name:"Dish", col_section:"Section", col_price:"Price", col_cost:"Cost", col_units:"Units", col_margin:"Unit margin", col_fc:"Food cost",
-    ph_name:"E.g. classic burger", ph_section:"E.g. mains",
+    ph_name:"E.g. aged beef steak tartare", ph_section:"E.g. to share",
     btn_add:"Add dish", btn_calc:"Run analysis", a_dup:"Duplicate dish", a_del:"Delete dish",
     tot_dishes:"Dishes", tot_rev:"Revenue", tot_margin:"Total margin", tot_fc:"Average food cost",
     err_none:"Add at least one dish with a name.",
@@ -1363,7 +1363,7 @@ function updateTotals() {
     <div class="tot"><span class="tot-lbl">${t('tot_fc')}</span><span class="tot-val">${rev > 0 ? fmtPct(cost / rev * 100) : '—'}</span></div>`;
 }
 function updateSectionList() {
-  const base = lang === 'es' ? ['Entrantes','Principales','Postres','Bebidas'] : ['Starters','Mains','Desserts','Drinks'];
+  const base = lang === 'es' ? ['Para compartir','Entrantes','Principales','Postres','Bebidas'] : ['To share','Starters','Mains','Desserts','Drinks'];
   const used = dishes.map(d => String(d.section).trim()).filter(Boolean);
   const all = [...new Set([...used, ...base])];
   document.getElementById('sectionList').innerHTML = all.map(s => `<option value="${esc(s)}">`).join('');
@@ -1373,37 +1373,51 @@ function updateSectionList() {
 /* ════════════════ DATOS: EJEMPLO, CSV, VACIAR ════════════════ */
 const SAMPLE = {
   es: [
-    ['Croquetas de jamón','Entrantes','9,50','2,40','420'],
-    ['Ensalada de burrata','Entrantes','13,00','4,60','180'],
-    ['Pulpo a la brasa','Entrantes','19,50','7,90','140'],
-    ['Patatas bravas','Entrantes','7,00','1,30','510'],
-    ['Hamburguesa de la casa','Principales','15,50','5,80','460'],
-    ['Arroz meloso de setas','Principales','17,00','4,10','150'],
-    ['Lomo bajo madurado','Principales','26,00','11,20','210'],
-    ['Merluza en salsa verde','Principales','21,00','8,90','95'],
-    ['Tarta de queso','Postres','6,50','1,60','390'],
-    ['Coulant de chocolate','Postres','7,00','1,90','120'],
-    ['Fruta de temporada','Postres','5,00','1,70','60']
+    ['Steak tartar de vaca vieja','Para compartir','18,50','5,90','260'],
+    ['Croqueta cremosa de jamón ibérico (4 u.)','Para compartir','9,80','2,10','520'],
+    ['Burrata con tomate asado y pesto de pistacho','Para compartir','15,50','4,60','210'],
+    ['Alcachofas confitadas con yema curada','Para compartir','14,00','4,90','95'],
+    ['Gilda de anchoa del Cantábrico (2 u.)','Para compartir','7,50','1,90','380'],
+    ['Carpaccio de gamba roja','Para compartir','24,00','7,40','165'],
+    ['Arroz meloso de carabinero','Principales','26,00','9,80','310'],
+    ['Lomo de vaca madurada a la brasa','Principales','32,00','17,90','240'],
+    ['Merluza de pincho con pil-pil','Principales','27,50','10,90','150'],
+    ['Pluma ibérica con boniato ahumado','Principales','22,00','6,80','420'],
+    ['Canelón de rabo de toro','Principales','19,50','5,20','380'],
+    ['Pichón asado en dos cocciones','Principales','34,00','12,40','60'],
+    ['Risotto de setas de temporada','Principales','18,00','4,10','110'],
+    ['Tarta de queso cremosa','Postres','7,50','1,70','610'],
+    ['Torrija de brioche con helado de vainilla','Postres','8,00','1,90','430'],
+    ['Coulant de chocolate 70 %','Postres','8,50','2,10','240'],
+    ['Sorbete de mandarina con aceite de oliva','Postres','6,50','1,30','90'],
+    ['Milhojas de crema tostada','Postres','9,00','2,40','140']
   ],
   en: [
-    ['Ham croquettes','Starters','9.50','2.40','420'],
-    ['Burrata salad','Starters','13.00','4.60','180'],
-    ['Grilled octopus','Starters','19.50','7.90','140'],
-    ['Patatas bravas','Starters','7.00','1.30','510'],
-    ['House burger','Mains','15.50','5.80','460'],
-    ['Creamy mushroom rice','Mains','17.00','4.10','150'],
-    ['Aged sirloin','Mains','26.00','11.20','210'],
-    ['Hake in green sauce','Mains','21.00','8.90','95'],
-    ['Cheesecake','Desserts','6.50','1.60','390'],
-    ['Chocolate coulant','Desserts','7.00','1.90','120'],
-    ['Seasonal fruit','Desserts','5.00','1.70','60']
+    ['Aged beef steak tartare','To share','18.50','5.90','260'],
+    ['Creamy Iberian ham croquettes (4)','To share','9.80','2.10','520'],
+    ['Burrata with roast tomato and pistachio pesto','To share','15.50','4.60','210'],
+    ['Confit artichokes with cured yolk','To share','14.00','4.90','95'],
+    ['Cantabrian anchovy gilda (2)','To share','7.50','1.90','380'],
+    ['Red prawn carpaccio','To share','24.00','7.40','165'],
+    ['Creamy scarlet prawn rice','Mains','26.00','9.80','310'],
+    ['Grilled dry-aged beef loin','Mains','32.00','17.90','240'],
+    ['Line-caught hake with pil-pil','Mains','27.50','10.90','150'],
+    ['Iberian pork pluma with smoked sweet potato','Mains','22.00','6.80','420'],
+    ['Oxtail cannelloni','Mains','19.50','5.20','380'],
+    ['Pigeon cooked two ways','Mains','34.00','12.40','60'],
+    ['Seasonal mushroom risotto','Mains','18.00','4.10','110'],
+    ['Creamy cheesecake','Desserts','7.50','1.70','610'],
+    ['Brioche torrija with vanilla ice cream','Desserts','8.00','1.90','430'],
+    ['70 % chocolate coulant','Desserts','8.50','2.10','240'],
+    ['Mandarin sorbet with olive oil','Desserts','6.50','1.30','90'],
+    ['Toasted custard mille-feuille','Desserts','9.00','2.40','140']
   ]
 };
 function hasUserData() { return dishes.some(d => String(d.name).trim()); }
 function loadSample() {
   if (hasUserData() && !isSample && !confirm(t('confirm_sample'))) return;
   dishes = SAMPLE[lang].map(r => newDish({ name:r[0], section:r[1], price:r[2], cost:r[3], units:r[4] }));
-  settings.targets = lang === 'es' ? { Entrantes:'30', Principales:'40', Postres:'26' } : { Starters:'30', Mains:'40', Desserts:'26' };
+  settings.targets = lang === 'es' ? { 'Para compartir':'30', Principales:'40', Postres:'26' } : { 'To share':'30', Mains:'40', Desserts:'26' };
   settings.vat = true;
   scopeChosen = false;
   syncMethod();
@@ -1759,7 +1773,11 @@ function renderScatterChart() {
       chart.data.datasets.forEach((ds, di) => {
         chart.getDatasetMeta(di).data.forEach((pt, i) => {
           const name = ds.data[i].r.name;
-          ctx.fillText(name.length > 22 ? name.slice(0, 21) + '…' : name, pt.x + 12, pt.y + 4);
+          const label = name.length > 22 ? name.slice(0, 21) + '…' : name;
+          const w = ctx.measureText(label).width;
+          const right = pt.x + 12 + w <= chart.chartArea.right;
+          ctx.textAlign = right ? 'left' : 'right';
+          ctx.fillText(label, right ? pt.x + 12 : pt.x - 12, pt.y + 4);
         });
       });
       ctx.restore();
