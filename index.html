@@ -199,10 +199,17 @@ button,input,select{font:inherit;color:inherit}
 .seg-btn.on{background:var(--azul-suave);border-color:var(--azul);color:var(--tinta)}
 
 /* ─── PANEL 1: PLATOS ─── */
-.settings{display:grid;grid-template-columns:1fr 1.3fr 1fr;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-card)}
+.settings{display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr 1fr;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-card)}
 .settings > div{padding:24px 28px;border-left:1px solid var(--linea);min-width:0}
 .settings > div:first-child{border-left:none}
 .settings .seg-btn{font-size:13px;padding:10px 14px}
+.sub-ctrl{margin-top:18px}
+.sec-targets{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.sec-t{display:grid;grid-template-columns:1fr 72px;gap:8px;align-items:center;font-size:13px}
+.sec-t span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec-t .ctrl{padding:6px 10px;font-size:14px;text-align:right}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:21px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--azul);flex-shrink:0}
 
 .data-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .data-bar .left,.data-bar .right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -309,7 +316,7 @@ button,input,select{font:inherit;color:inherit}
 .thr{background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .thr-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:18px}
 .thr-row span:first-child{color:var(--tinta-suave)}
-.thr-row span:last-child{font-family:var(--label);font-weight:600;font-variant-numeric:tabular-nums}
+.thr-row span:last-child{font-family:var(--label);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .quad-hint{font-size:12px;line-height:18px;color:var(--tinta-suave)}
 
 .tbl-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
@@ -320,7 +327,7 @@ button,input,select{font:inherit;color:inherit}
 .select-sm{width:auto;font-size:14px;padding:8px 12px}
 
 .tbl-wrap{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-card);overflow-x:auto}
-.tbl{width:100%;min-width:1000px;border-collapse:collapse;font-size:15px}
+.tbl{width:100%;min-width:1080px;border-collapse:collapse;font-size:15px}
 .tbl th{
   background:var(--azul-suave);text-align:left;white-space:nowrap;
   font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
@@ -376,6 +383,22 @@ body.dash-mode .main{padding-top:24px}
 .c-fc{grid-column:span 5;height:auto;min-height:272px}
 .c-fc.wide{grid-column:span 8}
 .c-chg{grid-column:span 3}
+.c-rrp,.c-omnes{grid-column:span 6;height:auto;min-height:272px}
+.omn td{vertical-align:top}
+.omn .v{font-size:10px;letter-spacing:.06em;margin-top:2px}
+.scope-warn{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--linea);border-left:3px solid var(--azul);background:var(--superficie);
+  border-radius:var(--r-btn);padding:12px 18px;margin-bottom:24px;font-size:14px;line-height:22px;
+}
+.omn-list{display:flex;flex-direction:column}
+.omn-item{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:14px;line-height:22px}
+.omn-item:last-child{border-bottom:none}
+.omn-item b{font-family:var(--serif);font-weight:700;font-size:15px}
+.omn-item ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.omn-item li{display:flex;gap:8px}
+.omn-item li i{font-style:normal;font-family:var(--label);font-weight:600;flex-shrink:0}
+.promo-big{font-family:var(--label);font-weight:600;font-size:32px;line-height:1;color:var(--azul)}
 
 .wbar{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;margin-bottom:8px}
 .wbar-lbl{font-family:var(--label);font-weight:600;font-size:11px;color:var(--tinta-suave)}
@@ -417,7 +440,7 @@ body.dash-mode .main{padding-top:24px}
 
 @media (max-width:1100px){
   .c-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .c-pareto,.c-fc,.c-fc.wide{grid-column:span 12}
+  .c-pareto,.c-fc,.c-fc.wide,.c-rrp,.c-omnes{grid-column:span 12}
   .c-weight,.c-chg{grid-column:span 6}
   .c-rank{grid-column:span 6;grid-row:auto;height:300px}
 }
@@ -511,7 +534,8 @@ body.dash-mode .main{padding-top:24px}
 }
 @media (max-width:1024px){
   .settings{grid-template-columns:1fr 1fr}
-  .settings > div:nth-child(3){grid-column:1 / -1;border-left:none;border-top:1px solid var(--linea)}
+  .settings > div:nth-child(odd){border-left:none}
+  .settings > div:nth-child(n+3){border-top:1px solid var(--linea)}
 }
 /* Tableta y móvil: barra superior + navegación inferior */
 @media (max-width:900px){
@@ -567,6 +591,7 @@ body.dash-mode .main{padding-top:24px}
   .sim-row{grid-template-columns:1fr auto}
   .sim-row .sim-slider{grid-column:1 / -1;grid-row:2}
   .hist-row{grid-template-columns:1fr}
+  .omn-item{grid-template-columns:1fr;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
@@ -626,15 +651,29 @@ body.dash-mode .main{padding-top:24px}
     <div>
       <span class="ctrl-lbl" id="methodLbl" data-i18n="set_method">Método de clasificación</span>
       <div class="seg" id="setMethod" role="radiogroup" aria-labelledby="methodLbl">
-        <button type="button" class="seg-btn" role="radio" data-m="simple" onclick="setSetting('method','simple')" data-i18n="m_simple">Media simple</button>
+        <button type="button" class="seg-btn" role="radio" data-m="course" onclick="setSetting('method','course')" data-i18n="m_course">Criterio del curso</button>
         <button type="button" class="seg-btn" role="radio" data-m="ks" onclick="setSetting('method','ks')" data-i18n="chip_method_ks">Kasavana y Smith</button>
+        <button type="button" class="seg-btn" role="radio" data-m="simple" onclick="setSetting('method','simple')" data-i18n="m_simple">Media simple</button>
       </div>
       <p class="ctrl-hint" id="methodHint"></p>
+      <div class="sub-ctrl" id="cutBox">
+        <span class="ctrl-lbl" id="cutLbl" data-i18n="set_cut">Corte de popularidad</span>
+        <div class="seg" id="setCut" role="radiogroup" aria-labelledby="cutLbl">
+          <button type="button" class="seg-btn" role="radio" data-c="70" onclick="setSetting('cut','70')">70 %</button>
+          <button type="button" class="seg-btn" role="radio" data-c="80" onclick="setSetting('cut','80')">80 %</button>
+        </div>
+      </div>
     </div>
     <div>
       <label class="ctrl-lbl" for="setTarget" data-i18n="set_target">Food cost objetivo</label>
       <input class="ctrl" id="setTarget" type="text" inputmode="decimal" oninput="setSetting('target',this.value)">
-      <p class="ctrl-hint" data-i18n="set_target_hint">Porcentaje del precio que quieres destinar a materia prima. Se usa para sugerir precios.</p>
+      <p class="ctrl-hint" data-i18n="set_target_hint">Porcentaje del precio sin IVA para materia prima.</p>
+      <div class="sec-targets" id="secTargets"></div>
+    </div>
+    <div>
+      <span class="ctrl-lbl" data-i18n="set_vat">IVA</span>
+      <label class="check"><input type="checkbox" id="setVat" onchange="setSetting('vat',this.checked)"><span data-i18n="vat_lbl">Los precios de la carta incluyen IVA (10 %)</span></label>
+      <p class="ctrl-hint" data-i18n="vat_hint">Margen y food cost se calculan sobre el precio sin IVA (PVP ÷ 1,10).</p>
     </div>
   </div>
 
@@ -701,7 +740,7 @@ body.dash-mode .main{padding-top:24px}
   <div class="page-hd">
     <div class="eyebrow" data-i18n="eyebrow_2">02 — Matriz</div>
     <h1 data-i18n="h1_matrix">Ingeniería de <span>menús</span></h1>
-    <p class="lead" data-i18n="p_matrix">Cada plato se sitúa según su popularidad y su margen unitario. Las líneas marcan los umbrales que separan las cuatro categorías.</p>
+    <p class="lead" data-i18n="p_matrix">Cada plato se sitúa según su popularidad y su margen (unitario o acumulado, según el método). Las líneas marcan los umbrales que separan las cuatro categorías.</p>
   </div>
   <div id="matrixContent"></div>
 </section>
@@ -761,6 +800,36 @@ const dict = {
     t_saved:"Periodo «{p}» guardado.", t_save_stale:"Recalcula el análisis antes de guardar el periodo.", t_opened:"Periodo «{p}» abierto.", t_deleted:"Periodo eliminado.",
     confirm_overwrite:"Ya hay un periodo «{p}». ¿Sustituirlo?", confirm_open:"Se sustituirán los platos actuales por los de «{p}». ¿Continuar?",
     step_1:"Platos", step_2:"Matriz", step_3:"Dashboard", step_4:"Consejos",
+    m_course:"Criterio del curso", chip_method_course:"Criterio del curso",
+    hint_course:"Margen acumulado (margen u. × uds.) frente a su media. Un plato es popular si vende más del {c} de la venta media por plato.",
+    set_cut:"Corte de popularidad", chip_cut:"Corte al {c}",
+    set_vat:"IVA", vat_lbl:"Los precios de la carta incluyen IVA (10 %)", vat_hint:"Margen y food cost se calculan sobre el precio sin IVA (PVP ÷ 1,10), como pide la ingeniería de menús.",
+    set_target_sec:"Por sección (vacío = general)", chip_vat:"Sin IVA",
+    err_cost_net:"«{n}»: el coste tiene que ser menor que el precio sin IVA.",
+    ax_y_acc:"Margen acumulado (€)", thr_margin_acc:"Umbral de margen acumulado", th_rrp:"RRP",
+    tbl_vat_note:" Margen y food cost sobre el precio sin IVA.",
+    kpi_rev_net:"Ingresos sin IVA",
+    scope_warn:"El curso analiza la carta sección a sección: comparar entrantes con principales desvirtúa la matriz y el RRP.",
+    rrp_title:"RRP por plato", rrp_aside_n:"{n} por debajo de 1", rrp_aside_1:"1 por debajo de 1", rrp_aside_ok:"Todos en 1 o más",
+    omn_title:"Principios de Omnes", omn_sec:"Sección", omn_gama:"Gama B / M / A", omn_amp:"Amplitud", omn_qp:"Calidad-precio",
+    omn_ok:"Cumple", omn_bad:"No cumple", omn_cara:"Se percibe cara", omn_barata:"Se percibe barata", omn_few:"Pocos platos", omn_nosec:"Sin sección",
+    omn_adv_title:"Estructura de precios (Omnes)",
+    omn_adv_desc:"Los tres principios de Omnes, sección por sección. Solo miran precios y unidades, no ven ningún escandallo: úsalos junto a la matriz y el RRP.",
+    omn_gama_fix:"La gama media (de {a} a {b}) tiene el {m} de los platos y Omnes pide el 50 %. Mueve referencias hacia esa franja sin tocar el plato más caro ni el más barato.",
+    omn_amp_fix:"El plato más caro cuesta {r} veces el más barato (máximo {l}). Elegir se vuelve difícil y se pierde el efecto de pedir lo del medio.",
+    omn_qp_cara:"Relación calidad-precio de {q}: la sección se percibe cara y el cliente se va a lo más barato.",
+    omn_qp_barata:"Relación calidad-precio de {q}: la sección se percibe barata, hay recorrido para subir precios.",
+    omn_all_ok:"Cumple los tres principios: gama {g}, amplitud {r} y calidad-precio {q}.",
+    omn_few_txt:"Hacen falta al menos 3 platos para aplicar Omnes.",
+    promo_title:"Simulador de promociones",
+    promo_desc:"Cuánto hay que vender de más para que un descuento salga gratis: −variación del precio ÷ (margen bruto + variación del precio). Un 2×1 equivale a un 50 % de descuento.",
+    promo_disc:"Descuento", promo_marg:"Margen bruto de partida", promo_need:"Ventas necesarias",
+    promo_res:"Tendrías que pasar de {u} a {u2} uds. en el periodo para quedarte con el mismo margen.",
+    promo_imp:"Con este margen no hay volumen que lo recupere: cada venta con descuento pierde dinero.",
+    promo_foot:"El margen de partida empieza en el de la sección analizada ({m}). Antes de bajar un precio, escribe para qué (llenar una franja, captar clientes) y cómo lo vas a medir.",
+    m_chip_rrp:"RRP {v}", m_chip_cmax:"Coste máx. {v}",
+    adv_rrp_low:"RRP de {r}: convierte peor que la media de su familia. Cuatro formas de mejorarlo: subir el precio, reducir el coste (cantidad o calidad), rediseñar la receta o empujar los platos con mejor RRP, como {best}.",
+    adv_dog_rrp:"Margen del {pct}, pero RRP de {r}: cada euro que entra por él deja más margen que la media de su familia. No es un problema de rentabilidad sino de visibilidad: dale sitio en la carta y que sala lo recomiende.",
     step_1_sub:"Precios, costes y ventas", step_2_sub:"Popularidad y margen", step_3_sub:"Ingresos y food cost", step_4_sub:"Acciones y simuladores",
     ss_title:"Tu carta", ss_dishes:"Platos", ss_period:"Periodo", ss_method:"Método", ss_target:"Objetivo FC",
     ss_ok:"Análisis al día", ss_stale:"Cambios sin calcular", ss_none:"Sin calcular", ss_none_val:"—",
@@ -772,8 +841,8 @@ const dict = {
     set_period:"Periodo analizado", ph_period:"Ej.: octubre 2026",
     set_method:"Método de clasificación", m_simple:"Media simple", m_ks:"Kasavana y Smith (regla del 70 %)",
     hint_simple:"Compara cada plato con el margen medio y las ventas medias de la carta.",
-    hint_ks:"Margen medio ponderado por ventas. Un plato es popular si supera el 70 % de su cuota esperada.",
-    set_target:"Food cost objetivo", set_target_hint:"Porcentaje del precio que quieres destinar a materia prima. Se usa para sugerir precios.",
+    hint_ks:"Margen u. frente al medio ponderado por ventas. Un plato es popular si vende más del {c} de la venta media por plato.",
+    set_target:"Food cost objetivo", set_target_hint:"Porcentaje del precio sin IVA para materia prima. Sirve para sugerir precios y el coste máximo de cada plato.",
     btn_sample:"Cargar ejemplo", btn_import:"Importar CSV", btn_export:"Exportar CSV", btn_clear:"Vaciar carta",
     col_name:"Plato", col_section:"Sección", col_price:"Precio", col_cost:"Coste", col_units:"Uds.", col_margin:"Margen u.", col_fc:"Food cost",
     ph_name:"Ej.: hamburguesa clásica", ph_section:"Ej.: principales",
@@ -785,13 +854,13 @@ const dict = {
     err_cost:"«{n}»: el coste tiene que ser menor que el precio.",
     err_target:"El food cost objetivo tiene que estar entre 1 y 99 %.",
     h1_matrix:"Ingeniería de <span>menús</span>",
-    p_matrix:"Cada plato se sitúa según su popularidad y su margen unitario. Las líneas marcan los umbrales que separan las cuatro categorías.",
-    cat_star:"Estrella", cat_horse:"Caballo", cat_puzzle:"Puzzle", cat_dog:"Perro",
-    cat_star_pl:"Estrellas", cat_horse_pl:"Caballos", cat_puzzle_pl:"Puzzles", cat_dog_pl:"Perros",
-    leg_star_desc:"Margen y popularidad altos. Son el núcleo de la carta: protégelos.",
-    leg_horse_desc:"Se venden mucho pero dejan poco margen. Ajusta coste o precio.",
-    leg_puzzle_desc:"Buen margen pero pocas ventas. Pueden convertirse en Estrellas.",
-    leg_dog_desc:"Margen y ventas bajos. Revísalos o retíralos de la carta.",
+    p_matrix:"Cada plato se sitúa según su popularidad y su margen (unitario o acumulado, según el método). Las líneas marcan los umbrales que separan las cuatro categorías.",
+    cat_star:"Estrella", cat_horse:"Vaca", cat_puzzle:"Incógnita", cat_dog:"Perro",
+    cat_star_pl:"Estrellas", cat_horse_pl:"Vacas", cat_puzzle_pl:"Incógnitas", cat_dog_pl:"Perros",
+    leg_star_desc:"Margen alto y mucha venta. Es donde quieres tener más referencias: protégelas.",
+    leg_horse_desc:"Mucha venta y poco margen (también, caballo). El plato gancho que trae gente.",
+    leg_puzzle_desc:"Buen margen y poca venta (también, puzzle). Interesa, pero nadie lo pide.",
+    leg_dog_desc:"Poco margen y poca venta. Ocupa una línea de la carta a cambio de nada.",
     scope_lbl:"Sección analizada", scope_all:"Toda la carta",
     chip_sample:"Datos de ejemplo", chip_method_simple:"Media simple", chip_method_ks:"Kasavana y Smith",
     stale_msg:"Has cambiado la carta desde el último cálculo.", btn_recalc:"Recalcular",
@@ -826,16 +895,16 @@ const dict = {
     act_price:"Sube el precio a {p} para alcanzar tu food cost objetivo.",
     act_cost:"Reduce un 10 % el coste de la receta.",
     act_puzzle:"Vende {u} uds. más para cruzar el umbral de popularidad.",
-    adv_star_hd:"Potencia tus Estrellas", adv_horse_hd:"Mejora el margen de tus Caballos",
-    adv_puzzle_hd:"Convierte tus Puzzles en Estrellas", adv_dog_hd:"Revisa o retira tus Perros",
-    adv_star_top:"Margen del {pct}. Es uno de tus platos más fuertes: no cambies la receta y colócalo en la posición más visible de la carta.",
-    adv_star_ok:"Margen del {pct}. Mantén la consistencia y prueba a incluirlo en combos para subir el ticket medio.",
-    adv_horse_bad:"Se vende mucho, pero su margen es del {pct}. Subir el precio, ajustar la ración o cambiar ingredientes tendrá efecto inmediato por su volumen.",
-    adv_horse_ok:"Atrae clientes con un margen aceptable ({pct}). Por su volumen, cualquier ahorro de coste se multiplica.",
-    adv_puzzle_top:"Margen del {pct}, pero se vende poco. Dale visibilidad en carta y pide al equipo de sala que lo recomiende.",
-    adv_puzzle_ok:"Margen del {pct}, pero pasa desapercibido. Prueba a ofrecerlo como sugerencia del día.",
-    adv_dog_bad:"Margen del {pct} y pocas ventas. Ocupa espacio en carta y en cocina sin aportar: retirarlo es la opción más clara.",
-    adv_dog_ok:"Margen del {pct}, rescatable. Antes de retirarlo, prueba a rediseñarlo, cambiarle el nombre o reubicarlo.",
+    adv_star_hd:"Potencia tus Estrellas", adv_horse_hd:"Saca más margen a tus Vacas",
+    adv_puzzle_hd:"Convierte tus Incógnitas en Estrellas", adv_dog_hd:"Revisa o retira tus Perros",
+    adv_star_top:"Margen del {pct}. Es de los platos por los que te juzgan: no lo toques sin motivo, dale el mejor sitio en la carta y en la comunicación y cuida ración y presentación.",
+    adv_star_ok:"Margen del {pct}. Cuida calidad y tamaño de ración y prueba su elasticidad: sube un poco el precio o ajusta el coste y mira qué pasa con la demanda.",
+    adv_horse_bad:"Es tu plato gancho: se vende mucho, pero su margen es del {pct}. No lo quites. Dale menos visibilidad y prueba a subir el precio, ajustar la ración o cambiar de proveedor.",
+    adv_horse_ok:"Trae clientes con un margen aceptable ({pct}). Combínalo con otros platos para subir el ticket y el margen de la mesa: por su volumen, cualquier ahorro de coste se multiplica.",
+    adv_puzzle_top:"Margen del {pct}, pero se vende poco. Revisa el nombre (es lo más barato que puedes hacer), dale visibilidad en carta y pide al equipo de sala que lo recomiende.",
+    adv_puzzle_ok:"Margen del {pct}, pero pasa desapercibido. Si tu cliente es sensible al precio, prueba a bajarlo, y evita tener muchas incógnitas en la misma sección.",
+    adv_dog_bad:"Margen del {pct} y pocas ventas. Antes de nada, comprueba que no es un plato de temporada mal medido o una novedad que aún no ha arrancado. Si no lo es, retíralo o déjalo fuera de carta para quien lo pida.",
+    adv_dog_ok:"Margen del {pct}. Intenta subirle el margen con el precio o el coste de elaboración. Si tiene que estar sí o sí (opción vegana, sin gluten…), mantenlo y trabaja su visibilidad.",
     m_chip_margin:"Margen u. {v}", m_chip_fc:"Food cost {v}", m_chip_units:"{v} uds.",
     sim_title_star:"Simulador de visibilidad", sim_title_horse:"Simulador de coste y precio",
     sim_title_puzzle:"Simulador de ventas", sim_title_dog:"Impacto de retirarlo",
@@ -874,6 +943,36 @@ const dict = {
     t_saved:"Period “{p}” saved.", t_save_stale:"Run the analysis again before saving the period.", t_opened:"Period “{p}” opened.", t_deleted:"Period deleted.",
     confirm_overwrite:"A period called “{p}” already exists. Replace it?", confirm_open:"Your current dishes will be replaced by “{p}”. Continue?",
     step_1:"Dishes", step_2:"Matrix", step_3:"Dashboard", step_4:"Advice",
+    m_course:"Course method", chip_method_course:"Course method",
+    hint_course:"Total margin (unit margin × units) against its average. A dish is popular if it sells more than {c} of the average sales per dish.",
+    set_cut:"Popularity cut-off", chip_cut:"{c} cut-off",
+    set_vat:"VAT", vat_lbl:"Menu prices include VAT (10 %)", vat_hint:"Margin and food cost use the price without VAT (price ÷ 1.10), as menu engineering requires.",
+    set_target_sec:"By section (blank = general)", chip_vat:"Excl. VAT",
+    err_cost_net:"“{n}”: cost must be lower than the price without VAT.",
+    ax_y_acc:"Total margin (€)", thr_margin_acc:"Total margin threshold", th_rrp:"RRP",
+    tbl_vat_note:" Margin and food cost use the price without VAT.",
+    kpi_rev_net:"Revenue excl. VAT",
+    scope_warn:"The course analyses the menu section by section: comparing starters with mains distorts the matrix and the RRP.",
+    rrp_title:"RRP per dish", rrp_aside_n:"{n} below 1", rrp_aside_1:"1 below 1", rrp_aside_ok:"All at 1 or above",
+    omn_title:"Omnes principles", omn_sec:"Section", omn_gama:"Range L / M / H", omn_amp:"Spread", omn_qp:"Price-quality",
+    omn_ok:"Pass", omn_bad:"Fail", omn_cara:"Seen as expensive", omn_barata:"Seen as cheap", omn_few:"Too few dishes", omn_nosec:"No section",
+    omn_adv_title:"Price structure (Omnes)",
+    omn_adv_desc:"The three Omnes principles, section by section. They only look at prices and units, never at a recipe cost: use them alongside the matrix and the RRP.",
+    omn_gama_fix:"The middle range ({a} to {b}) holds {m} of the dishes and Omnes asks for 50 %. Move dishes into that band without touching the most and least expensive ones.",
+    omn_amp_fix:"The most expensive dish costs {r} times the cheapest (maximum {l}). Choosing gets hard and the pull towards the middle is lost.",
+    omn_qp_cara:"Price-quality ratio of {q}: the section is seen as expensive and guests go for the cheapest.",
+    omn_qp_barata:"Price-quality ratio of {q}: the section is seen as cheap, there is room to raise prices.",
+    omn_all_ok:"Meets all three principles: range {g}, spread {r} and price-quality {q}.",
+    omn_few_txt:"Omnes needs at least 3 dishes.",
+    promo_title:"Promotion simulator",
+    promo_desc:"How much more you must sell for a discount to pay for itself: −price change ÷ (gross margin + price change). A 2-for-1 equals a 50 % discount.",
+    promo_disc:"Discount", promo_marg:"Starting gross margin", promo_need:"Extra sales needed",
+    promo_res:"You would need to go from {u} to {u2} units in the period to keep the same margin.",
+    promo_imp:"With this margin no volume can recover it: every discounted sale loses money.",
+    promo_foot:"The starting margin begins at the analysed section's ({m}). Before cutting a price, write down what for (filling a slot, winning guests) and how you will measure it.",
+    m_chip_rrp:"RRP {v}", m_chip_cmax:"Max cost {v}",
+    adv_rrp_low:"RRP of {r}: it converts worse than its family average. Four ways to improve it: raise the price, cut the cost (quantity or quality), redesign the recipe or push dishes with a better RRP, such as {best}.",
+    adv_dog_rrp:"{pct} margin, but an RRP of {r}: every euro it brings leaves more margin than its family average. It is not a profitability problem but a visibility one: give it space on the menu and have staff recommend it.",
     step_1_sub:"Prices, costs and sales", step_2_sub:"Popularity and margin", step_3_sub:"Revenue and food cost", step_4_sub:"Actions and simulators",
     ss_title:"Your menu", ss_dishes:"Dishes", ss_period:"Period", ss_method:"Method", ss_target:"Target FC",
     ss_ok:"Analysis up to date", ss_stale:"Changes not yet run", ss_none:"Not run yet", ss_none_val:"—",
@@ -885,8 +984,8 @@ const dict = {
     set_period:"Period analysed", ph_period:"E.g. October 2026",
     set_method:"Classification method", m_simple:"Simple average", m_ks:"Kasavana & Smith (70 % rule)",
     hint_simple:"Compares each dish with the menu's average margin and average sales.",
-    hint_ks:"Sales-weighted average margin. A dish is popular if it reaches 70 % of its expected share.",
-    set_target:"Target food cost", set_target_hint:"Share of the price you want to spend on ingredients. Used to suggest prices.",
+    hint_ks:"Unit margin against the sales-weighted average. A dish is popular if it sells more than {c} of the average sales per dish.",
+    set_target:"Target food cost", set_target_hint:"Share of the price without VAT spent on ingredients. Used to suggest prices and the maximum cost of each dish.",
     btn_sample:"Load example", btn_import:"Import CSV", btn_export:"Export CSV", btn_clear:"Clear menu",
     col_name:"Dish", col_section:"Section", col_price:"Price", col_cost:"Cost", col_units:"Units", col_margin:"Unit margin", col_fc:"Food cost",
     ph_name:"E.g. classic burger", ph_section:"E.g. mains",
@@ -898,13 +997,13 @@ const dict = {
     err_cost:"“{n}”: cost must be lower than price.",
     err_target:"Target food cost must be between 1 and 99 %.",
     h1_matrix:"Menu <span>engineering</span>",
-    p_matrix:"Each dish is placed by popularity and unit margin. The lines mark the thresholds that split the four categories.",
+    p_matrix:"Each dish is placed by popularity and margin (unit or total, depending on the method). The lines mark the thresholds that split the four categories.",
     cat_star:"Star", cat_horse:"Plowhorse", cat_puzzle:"Puzzle", cat_dog:"Dog",
     cat_star_pl:"Stars", cat_horse_pl:"Plowhorses", cat_puzzle_pl:"Puzzles", cat_dog_pl:"Dogs",
     leg_star_desc:"High margin and high popularity. The core of your menu: protect them.",
-    leg_horse_desc:"They sell a lot but leave little margin. Adjust cost or price.",
-    leg_puzzle_desc:"Good margin but few sales. They can become Stars.",
-    leg_dog_desc:"Low margin and low sales. Review them or take them off the menu.",
+    leg_horse_desc:"High sales and low margin. The hook dish that brings people in.",
+    leg_puzzle_desc:"Good margin and few sales. Interesting, but nobody orders it.",
+    leg_dog_desc:"Low margin and low sales. It takes a line on the menu for nothing.",
     scope_lbl:"Section analysed", scope_all:"Whole menu",
     chip_sample:"Example data", chip_method_simple:"Simple average", chip_method_ks:"Kasavana & Smith",
     stale_msg:"You have changed the menu since the last analysis.", btn_recalc:"Run again",
@@ -941,14 +1040,14 @@ const dict = {
     act_puzzle:"Sell {u} more units to cross the popularity threshold.",
     adv_star_hd:"Boost your Stars", adv_horse_hd:"Improve your Plowhorses' margin",
     adv_puzzle_hd:"Turn your Puzzles into Stars", adv_dog_hd:"Review or remove your Dogs",
-    adv_star_top:"{pct} margin. One of your strongest dishes: keep the recipe and give it the most visible spot on the menu.",
-    adv_star_ok:"{pct} margin. Keep it consistent and try it in combos to raise the average ticket.",
-    adv_horse_bad:"It sells a lot, but its margin is {pct}. Raising the price, adjusting the portion or changing ingredients pays off fast at this volume.",
-    adv_horse_ok:"It draws customers with an acceptable margin ({pct}). At this volume any cost saving multiplies.",
-    adv_puzzle_top:"{pct} margin, but it sells little. Make it more visible and ask front-of-house staff to recommend it.",
-    adv_puzzle_ok:"{pct} margin, but it goes unnoticed. Try offering it as the daily special.",
-    adv_dog_bad:"{pct} margin and few sales. It takes menu and kitchen space without paying back: removing it is the clearest option.",
-    adv_dog_ok:"{pct} margin, worth saving. Before removing it, try redesigning, renaming or moving it.",
+    adv_star_top:"{pct} margin. One of the dishes you are judged by: do not change it without reason, give it the best spot on the menu and in your communication, and look after portion and presentation.",
+    adv_star_ok:"{pct} margin. Keep quality and portion size and test its elasticity: raise the price a little or adjust the cost and watch demand.",
+    adv_horse_bad:"Your hook dish: it sells a lot, but its margin is {pct}. Do not remove it. Give it less visibility and try a higher price, a smaller portion or another supplier.",
+    adv_horse_ok:"It draws guests with an acceptable margin ({pct}). Pair it with other dishes to raise the ticket and the table margin: at this volume any cost saving multiplies.",
+    adv_puzzle_top:"{pct} margin, but it sells little. Review the name (the cheapest fix there is), make it more visible and ask front-of-house to recommend it.",
+    adv_puzzle_ok:"{pct} margin, but it goes unnoticed. If your guests are price-sensitive, try lowering it, and avoid having many puzzles in one section.",
+    adv_dog_bad:"{pct} margin and few sales. First check it is not a badly measured seasonal dish or a new one still ramping up. If not, remove it or keep it off-menu for those who ask.",
+    adv_dog_ok:"{pct} margin. Try to raise its margin through price or recipe cost. If it must stay (vegan, gluten-free…), keep it and work on its visibility.",
     m_chip_margin:"Unit margin {v}", m_chip_fc:"Food cost {v}", m_chip_units:"{v} units",
     sim_title_star:"Visibility simulator", sim_title_horse:"Cost and price simulator",
     sim_title_puzzle:"Sales simulator", sim_title_dog:"Impact of removing it",
@@ -977,7 +1076,8 @@ const CLR_TXT = { star:'#a87f00', horse:'#d94343', puzzle:'#3e55c7', dog:'#3f8a5
 
 let lang = 'es';
 let dishes = [];            // datos tal y como se escriben
-let settings = { period:'', method:'simple', target:'30' };
+let settings = { period:'', method:'course', target:'30', cut:'70', vat:true, targets:{} };
+let scopeChosen = false;
 let isSample = false;
 let analysis = null;        // filas validadas del último cálculo
 let view = null;            // clasificación del ámbito actual
@@ -1017,7 +1117,8 @@ function parseNum(v) {
 const ICONS = {
   copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
 };
 const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
@@ -1034,6 +1135,7 @@ function load() {
       dishes = d.dishes.map(x => ({ id: nextId++, name:x.name||'', section:x.section||'', price:x.price||'', cost:x.cost||'', units:x.units||'' }));
     }
     if (d.settings) settings = Object.assign(settings, d.settings);
+    if (!settings.targets || typeof settings.targets !== 'object') settings.targets = {};
     isSample = !!d.isSample;
     if (d.lang === 'en' || d.lang === 'es') lang = d.lang;
     return dishes.length > 0;
@@ -1058,18 +1160,42 @@ function applyLang() {
     if (dict[lang][k]) el.innerHTML = dict[lang][k];
   });
   document.getElementById('setPeriod').placeholder = t('ph_period');
-  document.getElementById('methodHint').textContent = t(settings.method === 'ks' ? 'hint_ks' : 'hint_simple');
   syncMethod();
+  renderSectionTargets();
   renderSideSummary();
 }
+function cutVal() { return settings.cut === '80' ? 0.8 : 0.7; }
+function vatF() { return settings.vat ? 1.1 : 1; }
 function syncMethod() {
   document.querySelectorAll('#setMethod .seg-btn').forEach(b => {
     const on = b.dataset.m === settings.method;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
+  document.querySelectorAll('#setCut .seg-btn').forEach(b => {
+    const on = b.dataset.c === settings.cut;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  document.getElementById('cutBox').style.display = settings.method === 'simple' ? 'none' : '';
+  document.getElementById('setVat').checked = !!settings.vat;
+  const hk = { simple: 'hint_simple', ks: 'hint_ks', course: 'hint_course' }[settings.method] || 'hint_course';
+  document.getElementById('methodHint').textContent = t(hk, { c: fmtPct(cutVal() * 100, 0) });
 }
-
+function renderSectionTargets() {
+  const box = document.getElementById('secTargets');
+  if (!box) return;
+  const secs = [...new Set(dishes.map(d => String(d.section).trim()).filter(Boolean))];
+  if (secs.length < 2) { box.innerHTML = ''; return; }
+  box.innerHTML = `<span class="ctrl-lbl" style="margin:0">${t('set_target_sec')}</span>` + secs.map(sc => `
+    <label class="sec-t"><span title="${esc(sc)}">${esc(sc)}</span>
+      <input class="ctrl" type="text" inputmode="decimal" placeholder="${esc(settings.target)}" value="${esc(settings.targets[sc] || '')}"
+        aria-label="${esc(t('set_target'))}: ${esc(sc)}" oninput="setSectionTarget(decodeURIComponent('${encodeURIComponent(sc)}'),this.value)"></label>`).join('');
+}
+function setSectionTarget(sec, v) {
+  if (String(v).trim()) settings.targets[sec] = v; else delete settings.targets[sec];
+  save();
+  refreshAllRowPreviews();
+  if (analysis) renderAll();
+}
 /* ════════════════ RESUMEN LATERAL ════════════════ */
 function renderSideSummary() {
   const box = document.getElementById('sideSummary');
@@ -1088,7 +1214,7 @@ function renderSideSummary() {
     <div class="ss-hd">${t('ss_title')}</div>
     <div class="ss-row"><span>${t('ss_dishes')}</span><span>${fmt(named)}</span></div>
     <div class="ss-row"><span>${t('ss_period')}</span><span title="${esc(settings.period)}">${settings.period.trim() ? esc(settings.period.trim()) : t('ss_none_val')}</span></div>
-    <div class="ss-row"><span>${t('ss_method')}</span><span>${t(settings.method === 'ks' ? 'chip_method_ks' : 'chip_method_simple')}</span></div>
+    <div class="ss-row"><span>${t('ss_method')}</span><span>${t('chip_method_' + settings.method)}</span></div>
     <div class="ss-row"><span>${t('ss_target')}</span><span>${fmtPct(targetFC() * 100, 0)}</span></div>
     ${bar}
     <div class="ss-status ${status[0]}"><i></i><span>${status[1]}</span></div>`;
@@ -1108,23 +1234,22 @@ function goTab(name) {
 /* ════════════════ AJUSTES ════════════════ */
 function setSetting(k, v) {
   settings[k] = v;
-  if (k === 'method') { document.getElementById('methodHint').textContent = t(v === 'ks' ? 'hint_ks' : 'hint_simple'); syncMethod(); }
+  if (k === 'method' || k === 'cut' || k === 'vat') syncMethod();
   save();
   renderSideSummary();
-  if (k === 'target') { refreshAllRowPreviews(); }
-  if (analysis && (k === 'method' || k === 'target')) {
-    const tg = parseNum(settings.target);
-    if (k === 'target' && !(tg > 0 && tg < 100)) return;
-    renderAll();
-  } else if (analysis && k === 'period') {
-    renderAll();
-  }
+  if (k === 'target' || k === 'vat') { refreshAllRowPreviews(); updateTotals(); }
+  if (!analysis) return;
+  if (k === 'vat') { calculate(true); return; }
+  if (k === 'target') { const tg = parseNum(settings.target); if (!(tg > 0 && tg < 100)) return; }
+  renderAll();
 }
-function targetFC() {
+function targetFC(sec) {
+  const own = sec && settings.targets ? parseNum(settings.targets[sec]) : NaN;
+  if (own > 0 && own < 100) return own / 100;
   const v = parseNum(settings.target);
   return v > 0 && v < 100 ? v / 100 : 0.3;
 }
-
+function scopeTarget() { return scope === 'all' ? targetFC() : targetFC(scope); }
 /* ════════════════ LISTA DE PLATOS ════════════════ */
 function newDish(o = {}) {
   return { id: nextId++, name:o.name||'', section:o.section||'', price:o.price??'', cost:o.cost??'', units:o.units??'' };
@@ -1214,11 +1339,11 @@ function updateRowPreview(id) {
   const p = parsedDish(d);
   const mEl = row.querySelector('[data-out="margin"]'), fEl = row.querySelector('[data-out="fc"]');
   if (p.price > 0 && p.cost >= 0 && isFinite(p.cost)) {
-    const m = p.price - p.cost, fc = p.cost / p.price;
+    const pn = p.price / vatF(), m = pn - p.cost, fc = p.cost / pn;
     mEl.textContent = fmtEur(m);
     mEl.className = 'out' + (m <= 0 ? ' bad' : '');
     fEl.textContent = fmtPct(fc * 100);
-    fEl.className = 'out' + (fc >= 1 ? ' bad' : fc > targetFC() ? ' warn' : '');
+    fEl.className = 'out' + (fc >= 1 ? ' bad' : fc > targetFC(p.section) ? ' warn' : '');
   } else {
     mEl.textContent = '—'; mEl.className = 'out muted';
     fEl.textContent = '—'; fEl.className = 'out muted';
@@ -1227,7 +1352,7 @@ function updateRowPreview(id) {
 }
 function updateTotals() {
   const ok = dishes.map(parsedDish).filter(p => p.name && p.price > 0 && p.cost >= 0 && p.units > 0);
-  const rev = ok.reduce((a, p) => a + p.price * p.units, 0);
+  const rev = ok.reduce((a, p) => a + p.price / vatF() * p.units, 0);
   const cost = ok.reduce((a, p) => a + p.cost * p.units, 0);
   const named = dishes.filter(d => String(d.name).trim()).length;
   renderSideSummary();
@@ -1242,6 +1367,7 @@ function updateSectionList() {
   const used = dishes.map(d => String(d.section).trim()).filter(Boolean);
   const all = [...new Set([...used, ...base])];
   document.getElementById('sectionList').innerHTML = all.map(s => `<option value="${esc(s)}">`).join('');
+  renderSectionTargets();
 }
 
 /* ════════════════ DATOS: EJEMPLO, CSV, VACIAR ════════════════ */
@@ -1277,6 +1403,10 @@ function hasUserData() { return dishes.some(d => String(d.name).trim()); }
 function loadSample() {
   if (hasUserData() && !isSample && !confirm(t('confirm_sample'))) return;
   dishes = SAMPLE[lang].map(r => newDish({ name:r[0], section:r[1], price:r[2], cost:r[3], units:r[4] }));
+  settings.targets = lang === 'es' ? { Entrantes:'30', Principales:'40', Postres:'26' } : { Starters:'30', Mains:'40', Desserts:'26' };
+  settings.vat = true;
+  scopeChosen = false;
+  syncMethod();
   renderDishList();
   isSample = true;
   save();
@@ -1381,7 +1511,7 @@ function showErr(msg, id) {
   }
 }
 
-function calculate() {
+function calculate(stay) {
   showErr('');
   const tg = parseNum(settings.target);
   if (!(tg > 0 && tg < 100)) { showErr(t('err_target')); return; }
@@ -1390,15 +1520,16 @@ function calculate() {
   for (const r of rows) {
     if (isNaN(r.price) || isNaN(r.cost) || isNaN(r.units)) { showErr(t('err_num', { n: r.name }), r.id); return; }
     if (r.price <= 0 || r.cost <= 0 || r.units <= 0) { showErr(t('err_zero', { n: r.name }), r.id); return; }
-    if (r.cost >= r.price) { showErr(t('err_cost', { n: r.name }), r.id); return; }
+    if (r.cost >= r.price / vatF()) { showErr(t(settings.vat ? 'err_cost_net' : 'err_cost', { n: r.name }), r.id); if (stay !== true) goTab('input'); return; }
   }
   analysis = rows;
   stale = false;
   const secs = sections();
-  if (scope !== 'all' && !secs.includes(scope)) scope = 'all';
+  if (scope !== 'all' && !secs.includes(scope)) { scope = 'all'; scopeChosen = false; }
+  if (!scopeChosen && scope === 'all' && secs.length > 1) scope = secs[0];
   document.querySelectorAll('.step-btn').forEach(b => b.classList.add('done'));
   renderAll();
-  goTab('matrix');
+  if (stay !== true) goTab('matrix');
 }
 
 function sections() {
@@ -1407,26 +1538,51 @@ function sections() {
 }
 
 function classify(rows) {
+  const vf = vatF();
   const n = rows.length;
   const U = rows.reduce((a, r) => a + r.units, 0);
   const base = rows.map(r => {
-    const margin = r.price - r.cost;
-    return { ...r, margin, totalMargin: margin * r.units, totalRevenue: r.price * r.units,
-             totalCost: r.cost * r.units, fc: r.cost / r.price, mix: U ? r.units / U : 0 };
+    const pn = r.price / vf, margin = pn - r.cost;
+    return { ...r, pn, margin, totalMargin: margin * r.units, totalRevenue: pn * r.units,
+             totalCost: r.cost * r.units, fc: r.cost / pn, mix: U ? r.units / U : 0 };
   });
   const M = base.reduce((a, r) => a + r.totalMargin, 0);
-  let mThr, uThr;
-  if (settings.method === 'ks') { mThr = M / U; uThr = (U / n) * 0.7; }
-  else { mThr = base.reduce((a, r) => a + r.margin, 0) / n; uThr = U / n; }
+  const R = base.reduce((a, r) => a + r.totalRevenue, 0);
+  const C = base.reduce((a, r) => a + r.totalCost, 0);
+  const method = settings.method;
+  const cut = method === 'simple' ? 1 : cutVal();
+  const uThr = (U / n) * cut;
+  // Eje del margen: unitario (media simple o ponderada) o acumulado (criterio del curso)
+  const mThr = method === 'course' ? M / n : method === 'ks' ? M / U : base.reduce((a, r) => a + r.margin, 0) / n;
+  const mVal = r => method === 'course' ? r.totalMargin : r.margin;
   const out = base.map(r => {
-    const hiM = r.margin >= mThr, hiU = r.units >= uThr;
-    return { ...r, cat: hiM && hiU ? 'star' : !hiM && hiU ? 'horse' : hiM ? 'puzzle' : 'dog' };
+    const hiM = mVal(r) >= mThr, hiU = r.units >= uThr;
+    const rrp = M > 0 && R > 0 ? (r.totalMargin / M) / (r.totalRevenue / R) : 0;
+    return { ...r, rrp, mv: mVal(r), cat: hiM && hiU ? 'star' : !hiM && hiU ? 'horse' : hiM ? 'puzzle' : 'dog' };
   });
-  const R = out.reduce((a, r) => a + r.totalRevenue, 0);
-  const C = out.reduce((a, r) => a + r.totalCost, 0);
-  return { rows: out, mThr, uThr, U, M, R, C, n };
+  return { rows: out, mThr, uThr, U, M, R, C, n, acc: method === 'course' };
 }
-
+function omnes(rows) {
+  const n = rows.length;
+  if (n < 3) return { n, few: true };
+  const pr = rows.map(r => r.price);
+  const min = Math.min(...pr), max = Math.max(...pr), step = (max - min) / 3;
+  let lo = 0, mid = 0, hi = 0;
+  pr.forEach(p => { if (p <= min + step + 1e-9) lo++; else if (p <= min + 2 * step + 1e-9) mid++; else hi++; });
+  const U = rows.reduce((a, r) => a + r.units, 0);
+  const demand = U ? rows.reduce((a, r) => a + r.price * r.units, 0) / U : 0;
+  const offer = pr.reduce((a, p) => a + p, 0) / n;
+  const qp = offer ? demand / offer : 0;
+  const lim = n > 9 ? 3 : 2.5;
+  return { n, lo: lo / n, mid: mid / n, hi: hi / n, a: min + step, b: min + 2 * step, okG: mid / n >= 0.5,
+           ratio: max / min, lim, okA: max / min <= lim, qp, qState: qp < 0.9 ? 'cara' : qp <= 1 ? 'ok' : 'barata' };
+}
+function omnesBySection(only) {
+  if (!analysis) return [];
+  const names = [...new Set(analysis.map(r => r.section))];
+  return names.filter(sc => !only || only === 'all' || sc === only)
+    .map(sc => ({ name: sc || t('omn_nosec'), o: omnes(analysis.filter(r => r.section === sc)) }));
+}
 function renderAll() {
   if (!analysis) { renderEmpty(); return; }
   const rows = scope === 'all' ? analysis : analysis.filter(r => r.section === scope);
@@ -1438,7 +1594,7 @@ function renderAll() {
   renderAdvice();
   renderSideSummary();
 }
-function setScope(s) { scope = s; renderAll(); }
+function setScope(s) { scope = s; scopeChosen = true; renderAll(); }
 
 function destroyCharts() {
   Object.values(charts).forEach(c => { try { c.destroy(); } catch (e) {} });
@@ -1459,21 +1615,29 @@ function renderEmpty() {
 }
 function catChip(k) { return `<span class="chip"><span class="dot d-${k}"></span>${t('cat_' + k)}</span>`; }
 
-function toolbar() {
+function scopeSegHTML() {
   const secs = sections();
-  const scopeHTML = secs.length > 1 ? `
-    <div>
-      <span class="ctrl-lbl">${t('scope_lbl')}</span>
-      <div class="seg">
-        <button class="seg-btn ${scope === 'all' ? 'on' : ''}" onclick="setScope('all')">${t('scope_all')}</button>
-        ${secs.map(s => `<button class="seg-btn ${scope === s ? 'on' : ''}" onclick="setScope(decodeURIComponent('${encodeURIComponent(s)}'))">${esc(s)}</button>`).join('')}
-      </div>
-    </div>` : '<div></div>';
+  if (secs.length < 2) return '';
+  return `<div class="seg">
+      ${secs.map(s => `<button class="seg-btn ${scope === s ? 'on' : ''}" onclick="setScope(decodeURIComponent('${encodeURIComponent(s)}'))">${esc(s)}</button>`).join('')}
+      <button class="seg-btn ${scope === 'all' ? 'on' : ''}" onclick="setScope('all')">${t('scope_all')}</button>
+    </div>`;
+}
+function scopeWarnHTML() {
+  return scope === 'all' && sections().length > 1
+    ? `<div class="scope-warn">${icon('info')}<span>${t('scope_warn')}</span></div>` : '';
+}
+function toolbar() {
+  const seg = scopeSegHTML();
+  const scopeHTML = seg ? `<div><span class="ctrl-lbl">${t('scope_lbl')}</span>${seg}</div>` : '<div></div>';
   const meta = [];
   if (settings.period.trim()) meta.push(`<span class="chip">${esc(settings.period.trim())}</span>`);
-  meta.push(`<span class="chip">${t(settings.method === 'ks' ? 'chip_method_ks' : 'chip_method_simple')}</span>`);
+  meta.push(`<span class="chip">${t('chip_method_' + settings.method)}</span>`);
+  if (settings.method !== 'simple') meta.push(`<span class="chip">${t('chip_cut', { c: fmtPct(cutVal() * 100, 0) })}</span>`);
+  if (settings.vat) meta.push(`<span class="chip">${t('chip_vat')}</span>`);
   if (isSample) meta.push(`<span class="chip">${t('chip_sample')}</span>`);
   return `<div class="toolbar">${scopeHTML}<div class="meta">${meta.join('')}</div></div>
+    ${scopeWarnHTML()}
     <div class="stale-slot">${stale ? staleHTML() : ''}</div>`;
 }
 function staleHTML() {
@@ -1508,7 +1672,7 @@ function renderMatrix() {
       </div>
       <div class="quad-axis r">${t('q_right')}</div>
       <div class="thr">
-        <div class="thr-row"><span>${t('thr_margin')}</span><span>${fmtEur(view.mThr)}</span></div>
+        <div class="thr-row"><span>${t(view.acc ? 'thr_margin_acc' : 'thr_margin')}</span><span>${fmtEur(view.mThr, view.acc ? 0 : 2)}</span></div>
         <div class="thr-row"><span>${t('thr_units')}</span><span>${fmt(view.uThr, 0)} ${t('uds')}</span></div>
       </div>
       <p class="quad-hint">${t('q_hint')}</p>
@@ -1517,7 +1681,7 @@ function renderMatrix() {
 
   <div class="section">
     <h2 class="section-title">${t('tbl_title')}</h2>
-    <p class="section-desc">${t('tbl_desc')}</p>
+    <p class="section-desc">${t('tbl_desc')}${settings.vat ? t('tbl_vat_note') : ''}</p>
     <div class="tbl-controls">
       <div class="group seg">
         <button class="seg-btn" data-f="all" onclick="setFilter('all')">${t('btn_all')}</button>
@@ -1531,6 +1695,7 @@ function renderMatrix() {
           <option value="units">${t('opt_units')}</option>
           <option value="marginUnit">${t('opt_marg_u')}</option>
           <option value="fc">${t('opt_fc')}</option>
+          <option value="rrp">RRP</option>
           <option value="name">${t('opt_name')}</option>
         </select>
       </div>
@@ -1541,7 +1706,7 @@ function renderMatrix() {
           <th>${t('th_dish')}</th><th>${t('th_cat')}</th>
           <th class="r">${t('th_price')}</th><th class="r">${t('th_cost')}</th><th class="r">${t('th_fc')}</th>
           <th class="r">${t('th_marg_u')}</th><th class="r">${t('th_units')}</th><th class="r">${t('th_mix')}</th>
-          <th class="r">${t('th_marg_t')}</th><th class="r">${t('th_pct')}</th>
+          <th class="r">${t('th_marg_t')}</th><th class="r">${t('th_pct')}</th><th class="r">${t('th_rrp')}</th>
         </tr></thead>
         <tbody id="classBody"></tbody>
       </table>
@@ -1569,7 +1734,7 @@ function renderScatterChart() {
       ctx.font = '600 11px "IBM Plex Mono", "Courier New", monospace';
       ctx.fillStyle = '#5c6370';
       ctx.textAlign = 'left';
-      ctx.fillText(t('thr_margin').toUpperCase() + '  ' + fmtEur(mThr), left + 10, yPos - 8);
+      ctx.fillText(t(view.acc ? 'thr_margin_acc' : 'thr_margin').toUpperCase() + '  ' + fmtEur(mThr, view.acc ? 0 : 2), left + 10, yPos - 8);
       ctx.save(); ctx.translate(xPos + 14, bottom - 10); ctx.rotate(-Math.PI / 2);
       ctx.fillText(t('thr_units').toUpperCase() + '  ' + fmt(uThr, 0), 0, 0); ctx.restore();
       // Nombre de cada cuadrante en su esquina
@@ -1603,12 +1768,12 @@ function renderScatterChart() {
 
   const datasets = CATS.map(k => ({
     label: t('cat_' + k + '_pl'),
-    data: view.rows.filter(r => r.cat === k).map(r => ({ x: r.units, y: r.margin, r })),
+    data: view.rows.filter(r => r.cat === k).map(r => ({ x: r.units, y: r.mv, r })),
     backgroundColor: CLR[k], borderColor: '#ffffff', borderWidth: 2,
     pointRadius: 8, pointHoverRadius: 12, pointHoverBorderWidth: 2
   }));
   const maxX = Math.max(...view.rows.map(r => r.units), uThr) * 1.15;
-  const maxY = Math.max(...view.rows.map(r => r.margin), mThr) * 1.15;
+  const maxY = Math.max(...view.rows.map(r => r.mv), mThr) * 1.15;
 
   charts.matrix = new Chart(document.getElementById('matrixScatterChart'), {
     type: 'scatter',
@@ -1626,7 +1791,7 @@ function renderScatterChart() {
             title: items => items[0].raw.r.name,
             label: c => {
               const d = c.raw.r;
-              return [t('cat_' + d.cat), `${t('th_marg_u')}: ${fmtEur(d.margin)}`, `${t('th_units')}: ${fmt(d.units)}`, `${t('th_fc')}: ${fmtPct(d.fc * 100)}`];
+              return [t('cat_' + d.cat), `${t('th_marg_u')}: ${fmtEur(d.margin)}`, `${t('th_marg_t')}: ${fmtEur(d.totalMargin, 0)}`, `${t('th_units')}: ${fmt(d.units)}`, `${t('th_fc')}: ${fmtPct(d.fc * 100)}`, `RRP: ${fmt(d.rrp, 2)}`];
             }
           }
         }
@@ -1634,8 +1799,8 @@ function renderScatterChart() {
       scales: {
         x: { min: 0, suggestedMax: maxX, title: { display: true, text: t('ax_x') }, grid: { color: '#e6e3dd' }, border: { display: false },
              ticks: { callback: v => fmt(v) } },
-        y: { min: 0, suggestedMax: maxY, title: { display: true, text: t('ax_y') }, grid: { color: '#e6e3dd' }, border: { display: false },
-             ticks: { callback: v => fmt(v, v % 1 ? 1 : 0) } }
+        y: { min: 0, suggestedMax: maxY, title: { display: true, text: t(view.acc ? 'ax_y_acc' : 'ax_y') }, grid: { color: '#e6e3dd' }, border: { display: false },
+             ticks: { callback: v => view.acc ? fmt(v) : fmt(v, v % 1 ? 1 : 0) } }
       }
     },
     plugins: [quadrantPlugin, namesPlugin]
@@ -1675,14 +1840,14 @@ function renderTable() {
     units: (a, b) => b.units - a.units,
     marginUnit: (a, b) => b.margin - a.margin,
     fc: (a, b) => b.fc - a.fc,
+    rrp: (a, b) => a.rrp - b.rrp,
     name: (a, b) => a.name.localeCompare(b.name, lang)
   };
   data.sort(sorters[tableSort] || sorters.margin);
-  if (!data.length) { body.innerHTML = `<tr><td colspan="10" class="tbl-empty">${t('tbl_none')}</td></tr>`; return; }
-  const tg = targetFC();
+  if (!data.length) { body.innerHTML = `<tr><td colspan="11" class="tbl-empty">${t('tbl_none')}</td></tr>`; return; }
   body.innerHTML = data.map(r => {
     const pct = view.M > 0 ? r.totalMargin / view.M * 100 : 0;
-    const fcCls = r.fc > tg ? ' st-warn' : '';
+    const fcCls = r.fc > targetFC(r.section) ? ' st-warn' : '';
     return `<tr onmouseenter="highlightPoint(${r.id})" onmouseleave="highlightPoint(null)">
       <td class="name">${esc(r.name)}${r.section && scope === 'all' ? `<div class="sub">${esc(r.section)}</div>` : ''}</td>
       <td>${catChip(r.cat)}</td>
@@ -1694,6 +1859,7 @@ function renderTable() {
       <td class="n r">${fmtPct(r.mix * 100)}</td>
       <td class="n r">${fmtEur(r.totalMargin)}</td>
       <td class="n r">${fmtPct(pct)}</td>
+      <td class="n r ${r.rrp >= 1 ? 'st-pos' : 'st-neg'}">${fmt(r.rrp, 2)}</td>
     </tr>`;
   }).join('');
 }
@@ -1795,11 +1961,11 @@ function delta(cur, prev, { pp = false, goodUp = true } = {}) {
 }
 
 function renderDash() {
-  ['pareto','fcChart'].forEach(k => { if (charts[k]) { charts[k].destroy(); delete charts[k]; } });
+  ['pareto','fcChart','rrpChart'].forEach(k => { if (charts[k]) { charts[k].destroy(); delete charts[k]; } });
   const { R, C, M, U, rows } = view;
   const mPct = R ? M / R * 100 : 0;
   const fcAvg = R ? C / R * 100 : 0;
-  const tg = targetFC() * 100;
+  const tg = scopeTarget() * 100;
 
   // Periodo con el que comparar (misma sección y mismo método)
   const cp = comparePeriod();
@@ -1851,11 +2017,7 @@ function renderDash() {
   }
 
   // Ámbito y comparación en la cabecera
-  const secs = sections();
-  const scopeSeg = secs.length > 1 ? `<div class="seg">
-      <button class="seg-btn ${scope === 'all' ? 'on' : ''}" onclick="setScope('all')">${t('scope_all')}</button>
-      ${secs.map(s => `<button class="seg-btn ${scope === s ? 'on' : ''}" onclick="setScope(decodeURIComponent('${encodeURIComponent(s)}'))">${esc(s)}</button>`).join('')}
-    </div>` : '';
+  const scopeSeg = scopeSegHTML();
   const opts = [...periods].sort((a, b) => b.savedAt.localeCompare(a.savedAt));
   const cmpSel = periods.length ? `
     <select class="ctrl select-sm" id="cmpSel" onchange="setCompare(this.value)" aria-label="${esc(t('cmp_lbl'))}">
@@ -1869,7 +2031,16 @@ function renderDash() {
   if (isSample) chips.push(`<span class="chip">${t('chip_sample')}</span>`);
 
   const kc = (lbl, val, foot = '') => `<div class="kc"><div class="kc-lbl" title="${esc(lbl)}">${lbl}</div><div class="kc-val">${val}</div><div class="kc-foot">${foot || '&nbsp;'}</div></div>`;
-  const fcOver = rows.filter(r => r.fc * 100 > tg).length;
+  const fcOver = rows.filter(r => r.fc > targetFC(r.section)).length;
+  const rrpLow = rows.filter(r => r.rrp < 1).length;
+  const omn = omnesBySection(scope);
+  const vcell = (ok, txt) => `<div class="v ${ok === true ? 'st-pos' : ok === false ? 'st-neg' : 'st-warn'}">${txt}</div>`;
+  const omnRows = omn.map(({ name, o }) => o.few
+    ? `<tr><td>${esc(name)}</td><td colspan="3">${vcell(null, t('omn_few'))}</td></tr>`
+    : `<tr><td>${esc(name)}</td>
+        <td>${fmt(o.lo * 100)}/${fmt(o.mid * 100)}/${fmt(o.hi * 100)}${vcell(o.okG, t(o.okG ? 'omn_ok' : 'omn_bad'))}</td>
+        <td>${fmt(o.ratio, 2)} (≤ ${fmt(o.lim, 1)})${vcell(o.okA, t(o.okA ? 'omn_ok' : 'omn_bad'))}</td>
+        <td>${fmt(o.qp, 2)}${vcell(o.qState === 'ok' ? true : o.qState === 'cara' ? false : null, t(o.qState === 'ok' ? 'omn_ok' : o.qState === 'cara' ? 'omn_cara' : 'omn_barata'))}</td></tr>`).join('');
 
   document.getElementById('dashContent').innerHTML = `
   <div class="dash">
@@ -1880,11 +2051,12 @@ function renderDash() {
         <button class="btn btn-sm" onclick="savePeriod()">${t('btn_save_period')}</button>
       </div>
     </div>
+    ${scopeWarnHTML()}
     <div class="stale-slot">${stale ? staleHTML() : ''}</div>
 
     <div class="dgrid">
       <div class="c-kpis">
-        ${kc(t('kpi_rev'), fmtEur(R, 0), delta(R, pv('R')))}
+        ${kc(t(settings.vat ? 'kpi_rev_net' : 'kpi_rev'), fmtEur(R, 0), delta(R, pv('R')))}
         ${kc(t('kpi_cost'), fmtEur(C, 0), delta(C, pv('C'), { goodUp: false }))}
         ${kc(t('kpi_marg'), fmtEur(M, 0), delta(M, pv('M')))}
         ${kc(t('kpi_marg_pct'), fmtPct(mPct), delta(mPct, prevMPct, { pp: true }))}
@@ -1931,6 +2103,19 @@ function renderDash() {
         <div class="dcard-hd"><h3>${t('chg_title_s')}</h3></div>
         <div class="scroll">${chgItems.length ? chgItems.join('') : `<p class="empty-mini">${t('chg_none')}</p>`}</div>
       </div>` : ''}
+
+      <div class="dcard c-rrp">
+        <div class="dcard-hd"><h3>${t('rrp_title')}</h3><span class="aside">${rrpLow ? t(rrpLow === 1 ? 'rrp_aside_1' : 'rrp_aside_n', { n: rrpLow }) : t('rrp_aside_ok')}</span></div>
+        <div style="position:relative;height:${Math.max(200, rows.length * 22 + 40)}px"><canvas id="rrpChart" role="img" aria-label="${esc(t('rrp_title'))}"></canvas></div>
+      </div>
+
+      <div class="dcard c-omnes">
+        <div class="dcard-hd"><h3>${t('omn_title')}</h3></div>
+        <table class="wtable omn">
+          <thead><tr><th>${t('omn_sec')}</th><th>${t('omn_gama')}</th><th>${t('omn_amp')}</th><th>${t('omn_qp')}</th></tr></thead>
+          <tbody>${omnRows}</tbody>
+        </table>
+      </div>
     </div>
   </div>`;
 
@@ -2001,7 +2186,7 @@ function renderDash() {
     data: {
       labels: byFc.map(r => r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name),
       datasets: [{ data: byFc.map(r => +(r.fc * 100).toFixed(1)),
-        backgroundColor: byFc.map(r => r.fc * 100 > tg ? '#3b82f6' : '#8a93a359'), borderRadius: 3, barThickness: 12 }]
+        backgroundColor: byFc.map(r => r.fc > targetFC(r.section) ? '#3b82f6' : '#8a93a359'), borderRadius: 3, barThickness: 12 }]
     },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
@@ -2015,6 +2200,40 @@ function renderDash() {
       }
     },
     plugins: [targetLine]
+  });
+
+  // RRP por plato: la línea marca 1 (la media de la familia)
+  const byRrp = [...rows].sort((a, b) => a.rrp - b.rrp);
+  const oneLine = {
+    id: 'one',
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+      const xp = x.getPixelForValue(1);
+      ctx.save();
+      ctx.strokeStyle = '#121417'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(xp, top); ctx.lineTo(xp, bottom); ctx.stroke();
+      ctx.restore();
+    }
+  };
+  charts.rrpChart = new Chart(document.getElementById('rrpChart'), {
+    type: 'bar',
+    data: {
+      labels: byRrp.map(r => r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name),
+      datasets: [{ data: byRrp.map(r => +r.rrp.toFixed(2)),
+        backgroundColor: byRrp.map(r => r.rrp < 1 ? '#3b82f6' : '#8a93a359'), borderRadius: 3, barThickness: 12 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { ...tip, callbacks: {
+        title: items => byRrp[items[0].dataIndex].name,
+        label: c => 'RRP: ' + fmt(c.raw, 2) } } },
+      scales: {
+        x: { min: 0, suggestedMax: Math.max(1.5, ...byRrp.map(r => r.rrp + 0.1)), grid: { color: grid }, border: { display: false },
+             ticks: { font: small, color: axis, callback: v => fmt(v, 1) } },
+        y: { grid: { display: false }, border: { color: grid }, ticks: { font: { family: '"Roboto Mono", "Courier New", monospace', size: 11 }, color: '#121417' } }
+      }
+    },
+    plugins: [oneLine]
   });
 }
 
@@ -2040,8 +2259,7 @@ function renderBars() {
 }
 
 /* ════════════════ PANEL 4: CONSEJOS ════════════════ */
-function suggestedPrice(r) { return r.cost / targetFC(); }
-
+function suggestedPrice(r) { return r.cost / targetFC(r.section) * vatF(); }  // PVP, en la misma base que la carta
 function opportunities() {
   const tg = targetFC();
   const list = [];
@@ -2049,7 +2267,7 @@ function opportunities() {
     let gain = 0, act = '';
     if (r.cat === 'star') { gain = r.totalMargin * 0.1; act = t('act_star'); }
     else if (r.cat === 'horse' || r.cat === 'dog') {
-      if (r.fc > tg) { const sp = suggestedPrice(r); gain = (sp - r.price) * r.units; act = t('act_price', { p: fmtEur(sp) }); }
+      if (r.fc > targetFC(r.section)) { const sp = suggestedPrice(r); gain = (sp - r.price) / vatF() * r.units; act = t('act_price', { p: fmtEur(sp) }); }
       else if (r.cat === 'horse') { gain = r.cost * 0.1 * r.units; act = t('act_cost'); }
     } else if (r.cat === 'puzzle') {
       const need = Math.ceil(view.uThr) - r.units;
@@ -2065,16 +2283,37 @@ function metricChips(r) {
     ${catChip(r.cat)}
     <span class="chip">${t('m_chip_margin', { v: fmtEur(r.margin) })}</span>
     <span class="chip">${t('m_chip_fc', { v: fmtPct(r.fc * 100) })}</span>
+    <span class="chip">${t('m_chip_cmax', { v: fmtEur(r.pn * targetFC(r.section)) })}</span>
+    <span class="chip">${t('m_chip_rrp', { v: fmt(r.rrp, 2) })}</span>
     <span class="chip">${t('m_chip_units', { v: fmt(r.units) })}</span>
   </div>`;
 }
-
 function renderAdvice() {
   const tg = targetFC();
   const groups = { star:[], horse:[], puzzle:[], dog:[] };
   view.rows.forEach(r => groups[r.cat].push(r));
   Object.values(groups).forEach(g => g.sort((a, b) => b.totalMargin - a.totalMargin));
-  const pctOf = r => fmtPct(r.margin / r.price * 100);
+  const pctOf = r => fmtPct(r.margin / r.pn * 100);
+  const bestRrp = [...view.rows].sort((a, b) => b.rrp - a.rrp);
+  const rrpNote = r => {
+    if (r.rrp >= 1) return '';
+    const best = bestRrp.find(x => x.id !== r.id && x.rrp > 1);
+    return best ? ' ' + t('adv_rrp_low', { r: fmt(r.rrp, 2), best: esc(best.name) }) : '';
+  };
+  const omnItems = omnesBySection(scope).map(({ name, o }) => {
+    let li;
+    if (o.few) li = [`<li><i class="st-warn">—</i><span>${t('omn_few_txt')}</span></li>`];
+    else {
+      li = [];
+      if (!o.okG) li.push(`<li><i class="st-neg">✕</i><span>${t('omn_gama_fix', { a: fmtEur(o.a), b: fmtEur(o.b), m: fmtPct(o.mid * 100, 0) })}</span></li>`);
+      if (!o.okA) li.push(`<li><i class="st-neg">✕</i><span>${t('omn_amp_fix', { r: fmt(o.ratio, 2), l: fmt(o.lim, 1) })}</span></li>`);
+      if (o.qState === 'cara') li.push(`<li><i class="st-neg">✕</i><span>${t('omn_qp_cara', { q: fmt(o.qp, 2) })}</span></li>`);
+      if (o.qState === 'barata') li.push(`<li><i class="st-warn">!</i><span>${t('omn_qp_barata', { q: fmt(o.qp, 2) })}</span></li>`);
+      if (!li.length) li.push(`<li><i class="st-pos">✓</i><span>${t('omn_all_ok', { g: `${fmt(o.lo * 100)}/${fmt(o.mid * 100)}/${fmt(o.hi * 100)}`, r: fmt(o.ratio, 2), q: fmt(o.qp, 2) })}</span></li>`);
+    }
+    return `<div class="omn-item"><b>${esc(name)}</b><ul>${li.join('')}</ul></div>`;
+  }).join('');
+  const mPctScope = view.R ? Math.round(view.M / view.R * 100) : 60;
 
   const ops = opportunities();
   const jump = CATS.filter(k => groups[k].length).map(k =>
@@ -2089,6 +2328,37 @@ function renderAdvice() {
       <div class="plan-act">${o.act}</div>
     </div>`).join('')}</div>
     <p class="plan-foot">${t('plan_foot')}</p>` : `<div class="card" style="padding:28px"><p class="section-desc" style="margin:0">${t('plan_none')}</p></div>`}
+
+  <div class="section">
+    <h2 class="section-title">${t('omn_adv_title')}</h2>
+    <p class="section-desc">${t('omn_adv_desc')}</p>
+    <div class="card" style="padding:8px 32px"><div class="omn-list">${omnItems}</div></div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">${t('promo_title')}</h2>
+    <p class="section-desc">${t('promo_desc')}</p>
+    <div class="adv-card">
+      <div class="sim-box" style="background:var(--superficie);border:none;padding:0">
+        <div class="sim-row">
+          <span class="sim-lbl">${t('promo_disc')}</span>
+          <input type="range" class="sim-slider" id="promoD" min="5" max="60" step="5" value="20" oninput="simPromo()" aria-label="${esc(t('promo_disc'))}">
+          <span class="sim-val" id="promoDl"></span>
+        </div>
+        <div class="sim-row">
+          <span class="sim-lbl">${t('promo_marg')}</span>
+          <input type="range" class="sim-slider" id="promoM" min="10" max="95" step="1" value="${Math.min(95, Math.max(10, mPctScope))}" oninput="simPromo()" aria-label="${esc(t('promo_marg'))}">
+          <span class="sim-val" id="promoMl"></span>
+        </div>
+        <p class="plan-foot" style="margin-top:8px">${t('promo_foot', { m: fmtPct(view.R ? view.M / view.R * 100 : 0, 0) })}</p>
+      </div>
+      <div>
+        <div class="sim-title">${t('promo_need')}</div>
+        <div class="promo-big" id="promoRes"></div>
+        <p class="sim-state" id="promoTxt"></p>
+      </div>
+    </div>
+  </div>
   <nav class="adv-jump seg" aria-label="${esc(t('th_cat'))}">${jump}</nav>`;
 
   const head = (k, title) => `<div class="adv-section" id="adv-${k}"><h2 class="adv-title"><span class="dot d-${k}"></span>${title}</h2>`;
@@ -2111,7 +2381,7 @@ function renderAdvice() {
     html += head('star', t('adv_star_hd'));
     groups.star.forEach(r => {
       const id = 'sS' + r.id;
-      html += card(r, t(r.margin / r.price > 0.7 ? 'adv_star_top' : 'adv_star_ok', { pct: pctOf(r) }), `
+      html += card(r, t(r.margin / r.pn > 0.7 ? 'adv_star_top' : 'adv_star_ok', { pct: pctOf(r) }) + rrpNote(r), `
         <div class="sim-title">${t('sim_title_star')}</div>
         <div class="sim-row">
           <span class="sim-lbl">${t('sim_inc')}</span>
@@ -2129,7 +2399,7 @@ function renderAdvice() {
       const sp = suggestedPrice(r);
       const upNeeded = Math.max(0, sp - r.price);
       const maxUp = Math.max(3, Math.ceil(upNeeded * 1.2 * 4) / 4);
-      html += card(r, t(r.margin / r.price < 0.45 ? 'adv_horse_bad' : 'adv_horse_ok', { pct: pctOf(r) }), `
+      html += card(r, t(r.margin / r.pn < 0.45 ? 'adv_horse_bad' : 'adv_horse_ok', { pct: pctOf(r) }) + rrpNote(r), `
         <div class="sim-title">${t('sim_title_horse')}</div>
         <div class="sim-row">
           <span class="sim-lbl">${t('sim_red')}</span>
@@ -2155,7 +2425,7 @@ function renderAdvice() {
       const thr = Math.ceil(view.uThr);
       const max = Math.max(r.units * 3, Math.ceil(thr * 1.5));
       const start = Math.min(max, Math.max(thr, Math.round(r.units * 1.5)));
-      html += card(r, t(r.margin / r.price > 0.7 ? 'adv_puzzle_top' : 'adv_puzzle_ok', { pct: pctOf(r) }), `
+      html += card(r, t(r.margin / r.pn > 0.7 ? 'adv_puzzle_top' : 'adv_puzzle_ok', { pct: pctOf(r) }) + rrpNote(r), `
         <div class="sim-title">${t('sim_title_puzzle')}</div>
         <div class="sim-row">
           <span class="sim-lbl">${t('sim_obj')}</span>
@@ -2172,8 +2442,8 @@ function renderAdvice() {
     html += head('dog', t('adv_dog_hd'));
     groups.dog.forEach(r => {
       const share = view.M > 0 ? r.totalMargin / view.M * 100 : 0;
-      const reprice = r.fc > tg ? `<div class="sim-state">${t('sim_reprice', { p: fmtEur(suggestedPrice(r)) })}</div>` : '';
-      html += card(r, t(r.margin / r.price < 0.5 ? 'adv_dog_bad' : 'adv_dog_ok', { pct: pctOf(r) }), `
+      const reprice = r.fc > targetFC(r.section) ? `<div class="sim-state">${t('sim_reprice', { p: fmtEur(suggestedPrice(r)) })}</div>` : '';
+      html += card(r, (r.rrp > 1 ? t('adv_dog_rrp', { pct: pctOf(r), r: fmt(r.rrp, 2) }) : t(r.margin / r.pn < 0.5 ? 'adv_dog_bad' : 'adv_dog_ok', { pct: pctOf(r) }) + rrpNote(r)), `
         <div class="sim-title">${t('sim_title_dog')}</div>
         <div class="sim-result" style="margin-top:0;padding-top:0;border-top:none">
           <span class="sim-now">${t('sim_cont', { p: '<strong>' + fmtPct(share) + '</strong>' })}</span>
@@ -2187,6 +2457,7 @@ function renderAdvice() {
   document.getElementById('adviceContent').innerHTML = html;
 
   // Estado inicial de los simuladores
+  simPromo();
   groups.star.forEach(r => simStar(r.id, 10));
   groups.horse.forEach(r => simHorse(r.id));
   groups.puzzle.forEach(r => {
@@ -2210,15 +2481,31 @@ function simHorse(id) {
   const up = Number(document.getElementById('sH' + id + '-p').value);
   document.getElementById('sH' + id + '-lbl').textContent = '−' + fmtPct(red, 0);
   document.getElementById('sH' + id + '-lbl2').textContent = '+' + fmtEur(up);
-  const nc = r.cost * (1 - red / 100), np = r.price + up;
-  const nm = (np - nc) * r.units, gain = nm - r.totalMargin;
+  const nc = r.cost * (1 - red / 100), npn = (r.price + up) / vatF();
+  const nm = (npn - nc) * r.units, gain = nm - r.totalMargin;
   const el = document.getElementById('sH' + id + '-res');
   el.textContent = fmtEur(nm, 0) + '  (' + (gain >= 0 ? '+' : '') + fmtEur(gain, 0) + ')';
   el.className = 'sim-after' + (gain < 0 ? ' st-neg' : '');
-  const nfc = nc / np;
+  const nfc = nc / npn;
   const fcEl = document.getElementById('sH' + id + '-fc');
   fcEl.textContent = t('sim_fc_new', { v: fmtPct(nfc * 100) });
-  fcEl.className = 'sim-state ' + (nfc <= targetFC() ? 'st-pos' : 'st-warn');
+  fcEl.className = 'sim-state ' + (nfc <= targetFC(r.section) ? 'st-pos' : 'st-warn');
+}
+function simPromo() {
+  const dEl = document.getElementById('promoD'); if (!dEl || !view) return;
+  const d = Number(dEl.value) / 100, m = Number(document.getElementById('promoM').value) / 100;
+  document.getElementById('promoDl').textContent = '−' + fmtPct(d * 100, 0);
+  document.getElementById('promoMl').textContent = fmtPct(m * 100, 0);
+  const res = document.getElementById('promoRes'), txt = document.getElementById('promoTxt');
+  if (m - d <= 0) {
+    res.textContent = '∞'; res.className = 'promo-big st-neg';
+    txt.textContent = t('promo_imp'); txt.className = 'sim-state st-neg';
+    return;
+  }
+  const need = d / (m - d);
+  res.textContent = '+' + fmtPct(need * 100, 0); res.className = 'promo-big';
+  txt.textContent = t('promo_res', { u: fmt(view.U), u2: fmt(Math.ceil(view.U * (1 + need))) });
+  txt.className = 'sim-state';
 }
 function applySuggested(id) {
   const r = simData[id]; if (!r) return;
@@ -2255,6 +2542,7 @@ if (!restored) dishes = [newDish()];
 document.getElementById('setPeriod').value = settings.period;
 syncMethod();
 document.getElementById('setTarget').value = settings.target;
+syncMethod();
 applyLang();
 renderDishList();
 renderHistory();
