@@ -1566,7 +1566,7 @@ function classify(rows) {
   const method = settings.method;
   const cut = method === 'simple' ? 1 : cutVal();
   const uThr = (U / n) * cut;
-  // Eje del margen: unitario (media simple o ponderada) o acumulado (criterio del curso)
+  // Eje del margen: unitario (media simple o ponderada) o acumulado
   const mThr = method === 'course' ? M / n : method === 'ks' ? M / U : base.reduce((a, r) => a + r.margin, 0) / n;
   const mVal = r => method === 'course' ? r.totalMargin : r.margin;
   const out = base.map(r => {
