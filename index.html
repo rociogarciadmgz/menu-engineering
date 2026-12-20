@@ -651,7 +651,7 @@ body.dash-mode .main{padding-top:24px}
     <div>
       <span class="ctrl-lbl" id="methodLbl" data-i18n="set_method">Método de clasificación</span>
       <div class="seg" id="setMethod" role="radiogroup" aria-labelledby="methodLbl">
-        <button type="button" class="seg-btn" role="radio" data-m="course" onclick="setSetting('method','course')" data-i18n="m_course">Criterio del curso</button>
+        <button type="button" class="seg-btn" role="radio" data-m="course" onclick="setSetting('method','course')" data-i18n="m_course">Margen acumulado</button>
         <button type="button" class="seg-btn" role="radio" data-m="ks" onclick="setSetting('method','ks')" data-i18n="chip_method_ks">Kasavana y Smith</button>
         <button type="button" class="seg-btn" role="radio" data-m="simple" onclick="setSetting('method','simple')" data-i18n="m_simple">Media simple</button>
       </div>
@@ -800,7 +800,7 @@ const dict = {
     t_saved:"Periodo «{p}» guardado.", t_save_stale:"Recalcula el análisis antes de guardar el periodo.", t_opened:"Periodo «{p}» abierto.", t_deleted:"Periodo eliminado.",
     confirm_overwrite:"Ya hay un periodo «{p}». ¿Sustituirlo?", confirm_open:"Se sustituirán los platos actuales por los de «{p}». ¿Continuar?",
     step_1:"Platos", step_2:"Matriz", step_3:"Dashboard", step_4:"Consejos",
-    m_course:"Criterio del curso", chip_method_course:"Criterio del curso",
+    m_course:"Margen acumulado", chip_method_course:"Margen acumulado",
     hint_course:"Margen acumulado (margen u. × uds.) frente a su media. Un plato es popular si vende más del {c} de la venta media por plato.",
     set_cut:"Corte de popularidad", chip_cut:"Corte al {c}",
     set_vat:"IVA", vat_lbl:"Los precios de la carta incluyen IVA (10 %)", vat_hint:"Margen y food cost se calculan sobre el precio sin IVA (PVP ÷ 1,10), como pide la ingeniería de menús.",
@@ -809,7 +809,7 @@ const dict = {
     ax_y_acc:"Margen acumulado (€)", thr_margin_acc:"Umbral de margen acumulado", th_rrp:"RRP",
     tbl_vat_note:" Margen y food cost sobre el precio sin IVA.",
     kpi_rev_net:"Ingresos sin IVA",
-    scope_warn:"El curso analiza la carta sección a sección: comparar entrantes con principales desvirtúa la matriz y el RRP.",
+    scope_warn:"La ingeniería de menús se aplica sección a sección: comparar entrantes con principales desvirtúa la matriz y el RRP.",
     rrp_title:"RRP por plato", rrp_aside_n:"{n} por debajo de 1", rrp_aside_1:"1 por debajo de 1", rrp_aside_ok:"Todos en 1 o más",
     omn_title:"Principios de Omnes", omn_sec:"Sección", omn_gama:"Gama B / M / A", omn_amp:"Amplitud", omn_qp:"Calidad-precio",
     omn_ok:"Cumple", omn_bad:"No cumple", omn_cara:"Se percibe cara", omn_barata:"Se percibe barata", omn_few:"Pocos platos", omn_nosec:"Sin sección",
@@ -943,7 +943,7 @@ const dict = {
     t_saved:"Period “{p}” saved.", t_save_stale:"Run the analysis again before saving the period.", t_opened:"Period “{p}” opened.", t_deleted:"Period deleted.",
     confirm_overwrite:"A period called “{p}” already exists. Replace it?", confirm_open:"Your current dishes will be replaced by “{p}”. Continue?",
     step_1:"Dishes", step_2:"Matrix", step_3:"Dashboard", step_4:"Advice",
-    m_course:"Course method", chip_method_course:"Course method",
+    m_course:"Total margin", chip_method_course:"Total margin",
     hint_course:"Total margin (unit margin × units) against its average. A dish is popular if it sells more than {c} of the average sales per dish.",
     set_cut:"Popularity cut-off", chip_cut:"{c} cut-off",
     set_vat:"VAT", vat_lbl:"Menu prices include VAT (10 %)", vat_hint:"Margin and food cost use the price without VAT (price ÷ 1.10), as menu engineering requires.",
@@ -952,7 +952,7 @@ const dict = {
     ax_y_acc:"Total margin (€)", thr_margin_acc:"Total margin threshold", th_rrp:"RRP",
     tbl_vat_note:" Margin and food cost use the price without VAT.",
     kpi_rev_net:"Revenue excl. VAT",
-    scope_warn:"The course analyses the menu section by section: comparing starters with mains distorts the matrix and the RRP.",
+    scope_warn:"Menu engineering works section by section: comparing starters with mains distorts the matrix and the RRP.",
     rrp_title:"RRP per dish", rrp_aside_n:"{n} below 1", rrp_aside_1:"1 below 1", rrp_aside_ok:"All at 1 or above",
     omn_title:"Omnes principles", omn_sec:"Section", omn_gama:"Range L / M / H", omn_amp:"Spread", omn_qp:"Price-quality",
     omn_ok:"Pass", omn_bad:"Fail", omn_cara:"Seen as expensive", omn_barata:"Seen as cheap", omn_few:"Too few dishes", omn_nosec:"No section",
