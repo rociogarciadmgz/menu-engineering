@@ -1138,6 +1138,8 @@ function load() {
     if (!settings.targets || typeof settings.targets !== 'object') settings.targets = {};
     isSample = !!d.isSample;
     if (d.lang === 'en' || d.lang === 'es') lang = d.lang;
+    // Una carta de ejemplo guardada se sustituye siempre por la versión actual del ejemplo
+    if (isSample) applySample();
     return dishes.length > 0;
   } catch (e) { return false; }
 }
@@ -1382,7 +1384,7 @@ const SAMPLE = {
     ['Arroz meloso de carabinero','Principales','26,00','9,80','310'],
     ['Lomo de vaca madurada a la brasa','Principales','32,00','17,90','240'],
     ['Merluza de pincho con pil-pil','Principales','27,50','10,90','150'],
-    ['Pluma ibérica con boniato ahumado','Principales','22,00','6,80','420'],
+    ['Pluma ibérica con chirivía asada','Principales','22,00','6,80','420'],
     ['Canelón de rabo de toro','Principales','19,50','5,20','380'],
     ['Pichón asado en dos cocciones','Principales','34,00','12,40','60'],
     ['Risotto de setas de temporada','Principales','18,00','4,10','110'],
@@ -1402,7 +1404,7 @@ const SAMPLE = {
     ['Creamy scarlet prawn rice','Mains','26.00','9.80','310'],
     ['Grilled dry-aged beef loin','Mains','32.00','17.90','240'],
     ['Line-caught hake with pil-pil','Mains','27.50','10.90','150'],
-    ['Iberian pork pluma with smoked sweet potato','Mains','22.00','6.80','420'],
+    ['Iberian pork pluma with roast parsnip','Mains','22.00','6.80','420'],
     ['Oxtail cannelloni','Mains','19.50','5.20','380'],
     ['Pigeon cooked two ways','Mains','34.00','12.40','60'],
     ['Seasonal mushroom risotto','Mains','18.00','4.10','110'],
@@ -1413,13 +1415,16 @@ const SAMPLE = {
     ['Toasted custard mille-feuille','Desserts','9.00','2.40','140']
   ]
 };
-function hasUserData() { return dishes.some(d => String(d.name).trim()); }
-function loadSample() {
-  if (hasUserData() && !isSample && !confirm(t('confirm_sample'))) return;
+function applySample() {
   dishes = SAMPLE[lang].map(r => newDish({ name:r[0], section:r[1], price:r[2], cost:r[3], units:r[4] }));
   settings.targets = lang === 'es' ? { 'Para compartir':'30', Principales:'40', Postres:'26' } : { 'To share':'30', Mains:'40', Desserts:'26' };
   settings.vat = true;
   scopeChosen = false;
+}
+function hasUserData() { return dishes.some(d => String(d.name).trim()); }
+function loadSample() {
+  if (hasUserData() && !isSample && !confirm(t('confirm_sample'))) return;
+  applySample();
   syncMethod();
   renderDishList();
   isSample = true;
