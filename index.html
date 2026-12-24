@@ -667,7 +667,6 @@ body.dash-mode .main{padding-top:24px}
 
   <div class="data-bar">
     <div class="left">
-      <button class="btn btn-sm" onclick="loadSample()" data-i18n="btn_sample">Cargar ejemplo</button>
       <button class="btn btn-sm" onclick="document.getElementById('csvFile').click()">
         <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
         <span data-i18n="btn_import">Importar CSV</span>
@@ -808,7 +807,7 @@ const dict = {
     set_target:"Food cost objetivo", set_target_hint:"Porcentaje del precio sin IVA para materia prima. Sirve para sugerir precios.",
     btn_sample:"Cargar ejemplo", btn_import:"Importar CSV", btn_export:"Exportar CSV", btn_clear:"Vaciar carta",
     col_name:"Plato", col_section:"Sección", col_price:"Precio", col_cost:"Coste", col_units:"Uds.", col_margin:"Margen u.", col_fc:"Food cost",
-    ph_name:"Ej.: steak tartar de vaca vieja", ph_section:"Ej.: para compartir",
+    ph_name:"Nombre del plato", ph_section:"Sección",
     btn_add:"Añadir plato", btn_calc:"Calcular análisis", a_dup:"Duplicar plato", a_del:"Eliminar plato",
     tot_dishes:"Platos", tot_rev:"Ingresos", tot_margin:"Margen total", tot_fc:"Food cost medio",
     err_none:"Añade al menos un plato con nombre.",
@@ -878,7 +877,7 @@ const dict = {
     sim_cont:"Aporta el {p} del margen", sim_lost:"Margen que dejarías de ingresar: {v}",
     sim_free:"Retirarlo simplifica la cocina y reduce mermas.", sim_reprice:"Si lo mantienes, el precio para tu food cost objetivo sería {p}.",
     uds:"uds.",
-    empty_txt:"Todavía no hay análisis. Añade tus platos y pulsa «Calcular análisis», o carga la carta de ejemplo para ver cómo funciona.",
+    empty_txt:"Todavía no hay análisis. Añade tus platos o importa un CSV y pulsa «Calcular análisis».",
     btn_go_input:"Ir a platos",
     foot_note:"Los datos se guardan solo en este navegador.",
     t_sample:"Carta de ejemplo cargada.", t_import:"{n} platos importados.", t_import_err:"No se ha encontrado ningún plato válido en el archivo.",
@@ -931,7 +930,7 @@ const dict = {
     set_target:"Target food cost", set_target_hint:"Share of the price without VAT spent on ingredients. Used to suggest prices.",
     btn_sample:"Load example", btn_import:"Import CSV", btn_export:"Export CSV", btn_clear:"Clear menu",
     col_name:"Dish", col_section:"Section", col_price:"Price", col_cost:"Cost", col_units:"Units", col_margin:"Unit margin", col_fc:"Food cost",
-    ph_name:"E.g. aged beef steak tartare", ph_section:"E.g. to share",
+    ph_name:"Dish name", ph_section:"Section",
     btn_add:"Add dish", btn_calc:"Run analysis", a_dup:"Duplicate dish", a_del:"Delete dish",
     tot_dishes:"Dishes", tot_rev:"Revenue", tot_margin:"Total margin", tot_fc:"Average food cost",
     err_none:"Add at least one dish with a name.",
@@ -1001,7 +1000,7 @@ const dict = {
     sim_cont:"Contributes {p} of margin", sim_lost:"Margin you would stop earning: {v}",
     sim_free:"Removing it simplifies the kitchen and cuts waste.", sim_reprice:"If you keep it, the price for your target food cost would be {p}.",
     uds:"units",
-    empty_txt:"No analysis yet. Add your dishes and press “Run analysis”, or load the example menu to see how it works.",
+    empty_txt:"No analysis yet. Add your dishes or import a CSV and press “Run analysis”.",
     btn_go_input:"Go to dishes",
     foot_note:"Your data is stored only in this browser.",
     t_sample:"Example menu loaded.", t_import:"{n} dishes imported.", t_import_err:"No valid dish found in the file.",
@@ -1080,8 +1079,8 @@ function load() {
     if (d.settings) settings = Object.assign(settings, d.settings);
     isSample = !!d.isSample;
     if (d.lang === 'en' || d.lang === 'es') lang = d.lang;
-    // Una carta de ejemplo guardada se sustituye siempre por la versión actual del ejemplo
-    if (isSample) applySample();
+    // Si lo guardado era la antigua carta de ejemplo, se empieza en blanco
+    if (isSample) { dishes = []; isSample = false; }
     return dishes.length > 0;
   } catch (e) { return false; }
 }
@@ -1294,64 +1293,7 @@ function updateSectionList() {
 }
 
 /* ════════════════ DATOS: EJEMPLO, CSV, VACIAR ════════════════ */
-const SAMPLE = {
-  es: [
-    ['Steak tartar de vaca vieja','Para compartir','18,50','5,90','260'],
-    ['Croqueta cremosa de jamón ibérico (4 u.)','Para compartir','9,80','2,10','520'],
-    ['Burrata con tomate asado y pesto de pistacho','Para compartir','15,50','4,60','210'],
-    ['Alcachofas confitadas con yema curada','Para compartir','14,00','4,90','95'],
-    ['Gilda de anchoa del Cantábrico (2 u.)','Para compartir','7,50','1,90','380'],
-    ['Carpaccio de gamba roja','Para compartir','24,00','7,40','165'],
-    ['Arroz meloso de carabinero','Principales','26,00','9,80','310'],
-    ['Lomo de vaca madurada a la brasa','Principales','32,00','17,90','240'],
-    ['Merluza de pincho con pil-pil','Principales','27,50','10,90','150'],
-    ['Pluma ibérica con chirivía asada','Principales','22,00','6,80','420'],
-    ['Canelón de rabo de toro','Principales','19,50','5,20','380'],
-    ['Pichón asado en dos cocciones','Principales','34,00','12,40','60'],
-    ['Risotto de setas de temporada','Principales','18,00','4,10','110'],
-    ['Tarta de queso cremosa','Postres','7,50','1,70','610'],
-    ['Torrija de brioche con helado de vainilla','Postres','8,00','1,90','430'],
-    ['Coulant de chocolate 70 %','Postres','8,50','2,10','240'],
-    ['Sorbete de mandarina con aceite de oliva','Postres','6,50','1,30','90'],
-    ['Milhojas de crema tostada','Postres','9,00','2,40','140']
-  ],
-  en: [
-    ['Aged beef steak tartare','To share','18.50','5.90','260'],
-    ['Creamy Iberian ham croquettes (4)','To share','9.80','2.10','520'],
-    ['Burrata with roast tomato and pistachio pesto','To share','15.50','4.60','210'],
-    ['Confit artichokes with cured yolk','To share','14.00','4.90','95'],
-    ['Cantabrian anchovy gilda (2)','To share','7.50','1.90','380'],
-    ['Red prawn carpaccio','To share','24.00','7.40','165'],
-    ['Creamy scarlet prawn rice','Mains','26.00','9.80','310'],
-    ['Grilled dry-aged beef loin','Mains','32.00','17.90','240'],
-    ['Line-caught hake with pil-pil','Mains','27.50','10.90','150'],
-    ['Iberian pork pluma with roast parsnip','Mains','22.00','6.80','420'],
-    ['Oxtail cannelloni','Mains','19.50','5.20','380'],
-    ['Pigeon cooked two ways','Mains','34.00','12.40','60'],
-    ['Seasonal mushroom risotto','Mains','18.00','4.10','110'],
-    ['Creamy cheesecake','Desserts','7.50','1.70','610'],
-    ['Brioche torrija with vanilla ice cream','Desserts','8.00','1.90','430'],
-    ['70 % chocolate coulant','Desserts','8.50','2.10','240'],
-    ['Mandarin sorbet with olive oil','Desserts','6.50','1.30','90'],
-    ['Toasted custard mille-feuille','Desserts','9.00','2.40','140']
-  ]
-};
-function applySample() {
-  dishes = SAMPLE[lang].map(r => newDish({ name:r[0], section:r[1], price:r[2], cost:r[3], units:r[4] }));
-  settings.vat = true;
-  scopeChosen = false;
-}
 function hasUserData() { return dishes.some(d => String(d.name).trim()); }
-function loadSample() {
-  if (hasUserData() && !isSample && !confirm(t('confirm_sample'))) return;
-  applySample();
-  syncMethod();
-  renderDishList();
-  isSample = true;
-  save();
-  toast(t('t_sample'));
-  calculate();
-}
 function clearAll() {
   if (hasUserData() && !confirm(t('confirm_clear'))) return;
   dishes = [newDish()];
@@ -1524,7 +1466,6 @@ function emptyHTML() {
     <p>${t('empty_txt')}</p>
     <div class="acts">
       <button class="btn" onclick="goTab('input')">${t('btn_go_input')}</button>
-      <button class="btn btn-quiet" onclick="loadSample()">${t('btn_sample')}</button>
     </div></div>`;
 }
 function renderEmpty() {
