@@ -13,6 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu query</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%272%27 y=%272%27 width=%2760%27 height=%2760%27 rx=%2714%27 fill=%27%23fff%27 stroke=%27%230a2540%27 stroke-width=%274%27/%3E%3Ctext x=%2710%27 y=%2742%27 font-family=%27IBM Plex Mono,Courier New,monospace%27 font-weight=%27600%27 font-size=%2726%27%3E%3Ctspan fill=%27%233b82f6%27%3ER%3C/tspan%3E%3Ctspan fill=%27%230a2540%27%3EG%3C/tspan%3E%3Ctspan fill=%27%23ff6b6b%27 dx=%272%27%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto+Mono:wght@400;600&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
@@ -22,30 +23,31 @@
 
 :root{
   /* Marca */
-  --papel:#f6f4f0;
+  --papel:#ffffff;
   --superficie:#ffffff;
-  --linea:#e6e3dd;
-  --tinta:#121417;
-  --tinta-suave:#5c6370;
+  --linea:#e4e6ea;
+  --tinta:#0a2540;
+  --tinta-suave:#4a6075;
   --azul:#3b82f6;
-  --azul-suave:#e6eefd;
-  --rosa:#f0446c;
-  --rosa-suave:#fde7ec;
+  --coral:#ff6b6b;
+  --ocre:#d99a2b;
+  --gris:#9aa5b1;
+  --velo:rgba(10,37,64,.04);
   --positivo:#1e7f55;
   --aviso:#a8670f;
   --negativo:#c0362c;
 
-  /* Categorías de la matriz (paleta original de Menu query) */
-  --c-star:#ffca2c;
-  --c-horse:#ff5757;
-  --c-puzzle:#546fff;
-  --c-dog:#6dbd8d;
+  /* Categorías de la matriz: series de la marca */
+  --c-star:#3b82f6;
+  --c-horse:#ff6b6b;
+  --c-puzzle:#d99a2b;
+  --c-dog:#9aa5b1;
 
   --serif:'Merriweather', Georgia, serif;
   --mono:'Roboto Mono', 'Courier New', monospace;
   --label:'IBM Plex Mono', 'Courier New', monospace;
 
-  --r-card:20px;
+  --r-card:24px;
   --r-btn:10px;
   --r-chip:4px;
   --gap-section:64px;
@@ -97,7 +99,7 @@ button,input,select{font:inherit;color:inherit}
 .step-txt{font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta);white-space:nowrap}
 .step-sub{font-size:11px;line-height:15px;color:var(--tinta-suave);white-space:nowrap}
 .step-btn:hover{background:var(--papel)}
-.step-btn.active{background:var(--azul-suave);border-color:var(--azul-suave)}
+.step-btn.active{background:var(--velo);border-color:var(--velo)}
 .step-btn.active .step-num{background:var(--azul);border-color:var(--azul);color:#fff}
 .step-btn.done:not(.active) .step-num{border-color:var(--azul);color:var(--azul);background:var(--superficie)}
 
@@ -182,7 +184,7 @@ button,input,select{font:inherit;color:inherit}
 .chip{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.06em;
-  background:var(--azul-suave);color:var(--tinta);border-radius:var(--r-chip);padding:5px 10px;white-space:nowrap;
+  background:var(--velo);color:var(--tinta);border-radius:var(--r-chip);padding:5px 10px;white-space:nowrap;
 }
 .dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
 .d-star{background:var(--c-star)} .d-horse{background:var(--c-horse)}
@@ -196,7 +198,7 @@ button,input,select{font:inherit;color:inherit}
   background:var(--superficie);border:1px solid var(--linea);color:var(--tinta-suave);
 }
 .seg-btn:hover{color:var(--tinta);border-color:var(--tinta-suave)}
-.seg-btn.on{background:var(--azul-suave);border-color:var(--azul);color:var(--tinta)}
+.seg-btn.on{background:var(--velo);border-color:var(--azul);color:var(--tinta)}
 
 /* ─── PANEL 1: PLATOS ─── */
 .settings{display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr 1fr;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-card)}
@@ -216,7 +218,7 @@ button,input,select{font:inherit;color:inherit}
   grid-template-columns:minmax(170px,2.4fr) minmax(120px,1.4fr) minmax(84px,1fr) minmax(84px,1fr) minmax(80px,.9fr) minmax(96px,1fr) minmax(84px,.9fr) 88px;
   align-items:center;
 }
-.dl-head{border-bottom:1px solid var(--linea);background:var(--azul-suave)}
+.dl-head{border-bottom:1px solid var(--linea);background:var(--velo)}
 .dl-head > div{
   font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--tinta-suave);padding:14px 12px;
@@ -224,7 +226,7 @@ button,input,select{font:inherit;color:inherit}
 .dl-head > div:first-child{padding-left:24px}
 .dish-row{border-bottom:1px solid var(--linea)}
 .dish-row:last-child{border-bottom:none}
-.dish-row:focus-within{background:#fbfaf8}
+.dish-row:focus-within{background:var(--velo)}
 .dish-row.invalid{box-shadow:inset 3px 0 0 var(--negativo)}
 .cell{padding:4px 12px;min-width:0}
 .cell:first-child{padding-left:24px}
@@ -235,10 +237,10 @@ button,input,select{font:inherit;color:inherit}
   border-bottom:1px solid transparent;
 }
 .cell input:focus{border-bottom-color:var(--azul)}
-.cell input::placeholder{color:#b9b5ad}
+.cell input::placeholder{color:var(--gris)}
 .cell input.num{font-variant-numeric:tabular-nums}
 .out{font-family:var(--label);font-weight:600;font-size:14px;color:var(--tinta);font-variant-numeric:tabular-nums}
-.out.muted{color:#b9b5ad}
+.out.muted{color:var(--gris)}
 .out.warn{color:var(--aviso)}
 .out.bad{color:var(--negativo)}
 .row-actions{display:flex;justify-content:flex-end;gap:2px;padding-right:12px}
@@ -255,7 +257,7 @@ button,input,select{font:inherit;color:inherit}
   font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--tinta);
 }
 .add-row .ic{color:var(--azul)}
-.add-row:hover{background:var(--azul-suave)}
+.add-row:hover{background:var(--velo)}
 
 .actionbar{
   position:sticky;bottom:16px;z-index:50;margin-top:16px;
@@ -325,14 +327,14 @@ button,input,select{font:inherit;color:inherit}
 .tbl-wrap{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-card);overflow-x:auto}
 .tbl{width:100%;min-width:1000px;border-collapse:collapse;font-size:15px}
 .tbl th{
-  background:var(--azul-suave);text-align:left;white-space:nowrap;
+  background:var(--velo);text-align:left;white-space:nowrap;
   font-family:var(--label);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--tinta-suave);padding:14px 12px;border-bottom:1px solid var(--linea);
 }
 .tbl th.r,.tbl td.r{text-align:right}
 .tbl td{padding:14px 12px;border-bottom:1px solid var(--linea);white-space:nowrap}
 .tbl tbody tr:last-child td{border-bottom:none}
-.tbl tbody tr:hover{background:#fbfaf8}
+.tbl tbody tr:hover{background:var(--velo)}
 .tbl td.name{font-weight:600;white-space:normal;min-width:180px}
 .tbl td.n{font-family:var(--label);font-weight:600;font-variant-numeric:tabular-nums}
 .tbl .sub{color:var(--tinta-suave);font-weight:400;font-family:var(--mono)}
@@ -438,7 +440,7 @@ body.dash-mode .main{padding-top:24px}
 
 /* ─── PANEL 4: CONSEJOS ─── */
 .plan-hd{display:flex;align-items:baseline;gap:10px}
-.acc{color:var(--rosa);font-family:var(--label)}
+.acc{color:var(--coral);font-family:var(--label)}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .plan-item{
   display:flex;flex-direction:column;gap:8px;
@@ -499,7 +501,7 @@ body.dash-mode .main{padding-top:24px}
 .foot .rg{display:none}
 .rg{font-family:var(--label);font-weight:600;font-size:18px;color:var(--tinta);letter-spacing:-.02em}
 .rg b{color:var(--azul);font-weight:600}
-.rg i{font-style:normal;margin-left:-.18em}
+.rg i{font-style:normal;color:var(--coral);margin-left:.06em}
 .foot p{font-size:13px;line-height:20px;color:var(--tinta-suave)}
 
 /* ─── AVISO FLOTANTE ─── */
@@ -577,6 +579,134 @@ body.dash-mode .main{padding-top:24px}
   .sim-row .sim-slider{grid-column:1 / -1;grid-row:2}
   .hist-row{grid-template-columns:1fr}
 }
+
+/* ═══════ BRAND BOOK: fondo blanco, bloques sin caja, piezas de color ═══════ */
+.step-btn{grid-template-columns:auto;padding:8px 14px;border-radius:0;border:none;border-bottom:2px solid transparent}
+.step-btn:hover{background:none}
+.step-btn:hover .step-txt{color:var(--azul)}
+.step-btn.active{background:none;border-bottom-color:var(--azul)}
+.step-btn.active .step-txt{color:var(--tinta)}
+.side-sum{background:var(--superficie)}
+.ss-hd{color:var(--tinta)}
+
+/* Cabecera abierta con halos */
+.page-hd{position:relative;isolation:isolate;gap:14px;padding:16px 0 32px}
+.page-hd::before,.page-hd::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+.page-hd::before{width:360px;height:360px;right:-120px;top:-140px;background:rgba(59,130,246,.20)}
+.page-hd::after{width:260px;height:260px;left:-140px;bottom:-160px;background:rgba(255,107,107,.16)}
+.eyebrow{font-size:13px;letter-spacing:.16em}
+.page-hd h1{font-size:46px;line-height:1.15}
+.lead{font-size:21px;line-height:34px;max-width:62ch}
+
+/* Tira de conceptos */
+.strip{overflow:hidden;margin:-8px 0 40px;padding:14px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip-track{display:flex;gap:20px;width:max-content;animation:strip 60s linear infinite;
+  font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);white-space:nowrap}
+.strip-track b{color:var(--coral);font-weight:600}
+@keyframes strip{to{transform:translateX(-50%)}}
+
+/* Títulos de sección con ★ coral */
+.section-title::before{content:"★";color:var(--coral);font-family:var(--label);font-size:.7em;margin-right:10px;vertical-align:.15em}
+.acc{color:var(--coral);font-size:.7em}
+
+/* Bloques normales: sin caja, con línea fina encima */
+.card,.settings,.dish-list,.tbl-wrap,.dcard,.qt,.plan-item,.adv-card,.empty{
+  background:none;border:none;border-top:1px solid var(--linea);border-radius:0;box-shadow:none}
+.card{padding:28px 0 0}
+.scatter-card{padding:24px 0 0}
+.settings > div{padding:24px 28px 24px 0}
+.settings > div + div{padding-left:28px}
+.dish-list{border-top:none;overflow:visible}
+.dl-head{background:none;border-bottom:2px solid var(--tinta)}
+.dl-head > div{color:var(--tinta)}
+.dl-head > div:first-child,.cell:first-child{padding-left:0}
+.add-row{background:none;border-top:1px solid var(--linea);padding:16px 0}
+.add-row:hover{background:var(--velo)}
+.tbl-wrap{border-top:none}
+.tbl th{background:none;color:var(--tinta);border-bottom:2px solid var(--tinta)}
+.tbl th:first-child,.tbl td:first-child{padding-left:0}
+.tbl tbody tr:last-child td{border-bottom:1px solid var(--linea)}
+.empty{padding:32px 0 0}
+.hist + *,.card[style]{padding-left:0 !important;padding-right:0 !important}
+
+/* Etiquetas en línea, sin caja, separadas por · coral */
+.chip{background:none;padding:0;border-radius:0;letter-spacing:.04em}
+.chip + .chip::before,.chip + .chip-sep::before{content:"·";color:var(--coral);margin-right:8px}
+.toolbar .meta,.adv-metrics,.dash-title{column-gap:8px}
+
+/* Botones segmentados: el activo en Ocean Navy */
+.seg-btn{border-radius:8px}
+.seg-btn.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.seg-btn.on .dot{box-shadow:0 0 0 2px #fff}
+.btn,.ctrl,.lang-toggle{border-radius:10px}
+
+/* Avisos: línea a la izquierda, sin caja */
+.stale,.scope-warn{background:none;border:none;border-left:3px solid var(--aviso);border-radius:0;padding:4px 0 4px 16px}
+.scope-warn{border-left-color:var(--azul)}
+
+/* Piezas de color con figura geométrica */
+.piece{position:relative;overflow:hidden;border:none !important;border-radius:var(--r-card) !important}
+.piece::after{content:"";position:absolute;width:96px;height:96px;right:-24px;bottom:-24px;border-radius:96px 0 0 0;
+  background:rgba(255,255,255,.18);transition:transform .4s ease;transform-origin:center}
+.piece:hover::after{transform:rotate(90deg)}
+.piece-azul{background:var(--azul) !important;color:#fff}
+.piece-navy{background:var(--tinta) !important;color:#fff}
+.piece-navy::after{background:var(--coral);opacity:.9}
+.piece-azul *,.piece-navy *{color:#fff !important}
+
+/* Panel 1: barra de cálculo como pieza Ocean Navy */
+.actionbar{border:none;border-radius:var(--r-card);box-shadow:0 12px 30px rgba(10,37,64,.18)}
+.actionbar .tot-lbl{color:rgba(255,255,255,.72) !important}
+.actionbar .btn-primary{background:var(--azul);border-color:var(--azul)}
+
+/* Panel 2: cuadrantes sin caja, umbrales en pieza Ocean Navy */
+.quad{gap:0 20px}
+.qt{padding:14px 0;border-radius:0}
+.qt:hover{border-top-color:var(--tinta-suave)}
+.qt.on{border-top:2px solid var(--azul);box-shadow:none}
+.thr{padding:20px 72px 20px 22px}
+.thr::after{width:64px;height:64px;right:-16px;bottom:-16px;border-radius:64px 0 0 0}
+.plan-hd .acc{display:none}
+.thr .thr-row span:first-child{color:rgba(255,255,255,.75) !important}
+
+/* Panel 3: dashboard abierto, KPI principal en pieza azul */
+.dgrid{gap:28px 32px}
+.dcard{padding:16px 0 0}
+.c-kpis{background:none;border:none;border-radius:0;gap:0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.kc{background:none;padding:18px 18px 18px 0}
+.kc + .kc{padding-left:18px;border-left:1px solid var(--linea)}
+.kc.piece{padding:18px 20px;margin:8px 0}
+.kc.piece + .kc{border-left:none}
+.kc-lbl{color:var(--tinta)}
+.rank-row .bar-track{background:var(--linea)}
+
+/* Panel 4: plan con la primera acción en pieza azul */
+.plan{gap:20px}
+.plan-item{padding:20px 0 0}
+.plan-item.piece{padding:26px 28px}
+.plan-n{letter-spacing:.14em;text-transform:uppercase}
+.adv-jump{background:var(--superficie)}
+.adv-card{padding:28px 0 8px;margin-bottom:0}
+.sim-box{background:none;border:none;border-left:1px solid var(--linea);border-radius:0;padding:4px 0 4px 28px}
+
+@media (max-width:1180px){.sim-box{border-left:none;border-top:1px solid var(--linea);padding:20px 0 0}}
+@media (max-width:1024px){.settings > div,.settings > div + div{padding:20px 0}}
+@media (max-width:900px){
+  .step-btn{padding:10px 4px;border-bottom:none;border-top:2px solid transparent}
+  .step-btn.active{border-top-color:var(--azul)}
+  .step-txt{font-size:11px}
+  .page-hd h1{font-size:34px}
+  .lead{font-size:17px;line-height:28px}
+  .kc + .kc{border-left:none;padding-left:0}
+  .kc{border-bottom:1px solid var(--linea)}
+  .page-hd::before{width:220px;height:220px;right:-110px;top:-90px}
+  .page-hd::after{width:160px;height:160px;left:-110px;bottom:-110px}
+}
+@media (max-width:760px){
+  .dish-row.dl-grid{padding:16px 0 8px}
+  .dish-row .cell,.dish-row .cell:first-child{padding:4px 12px 4px 0}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
 }
@@ -593,19 +723,15 @@ body.dash-mode .main{padding-top:24px}
   </div>
   <nav class="steps" aria-label="Pasos">
     <button class="step-btn active" data-tab="input" onclick="goTab('input')">
-      <span class="step-num">01</span>
       <span class="step-body"><span class="step-txt" data-i18n="step_1">Platos</span><span class="step-sub" data-i18n="step_1_sub">Precios, costes y ventas</span></span>
     </button>
     <button class="step-btn" data-tab="matrix" onclick="goTab('matrix')">
-      <span class="step-num">02</span>
       <span class="step-body"><span class="step-txt" data-i18n="step_2">Matriz</span><span class="step-sub" data-i18n="step_2_sub">Popularidad y margen</span></span>
     </button>
     <button class="step-btn" data-tab="dash" onclick="goTab('dash')">
-      <span class="step-num">03</span>
       <span class="step-body"><span class="step-txt" data-i18n="step_3">Dashboard</span><span class="step-sub" data-i18n="step_3_sub">Ingresos y food cost</span></span>
     </button>
     <button class="step-btn" data-tab="advice" onclick="goTab('advice')">
-      <span class="step-num">04</span>
       <span class="step-body"><span class="step-txt" data-i18n="step_4">Consejos</span><span class="step-sub" data-i18n="step_4_sub">Acciones y simuladores</span></span>
     </button>
   </nav>
@@ -622,10 +748,11 @@ body.dash-mode .main{padding-top:24px}
 <!-- ══ PANEL 1: PLATOS ══ -->
 <section id="panel-input" class="panel active">
   <div class="page-hd">
-    <div class="eyebrow" data-i18n="eyebrow_1">01 — Platos</div>
+    <div class="eyebrow" data-i18n="eyebrow_1">Platos</div>
     <h1 data-i18n="h1_input">Añade tus <span>platos</span></h1>
     <p class="lead" data-i18n="p_input">Introduce cada plato con su precio de venta, su coste de producción y las unidades vendidas en el periodo que quieras analizar.</p>
   </div>
+  <div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
 
   <div class="settings">
     <div>
@@ -709,7 +836,7 @@ body.dash-mode .main{padding-top:24px}
     <span id="errTxt"></span>
   </div>
 
-  <div class="actionbar">
+  <div class="actionbar piece-navy">
     <div class="totals" id="dishTotals"></div>
     <button class="btn btn-primary" onclick="calculate()" data-i18n="btn_calc">Calcular análisis</button>
   </div>
@@ -720,7 +847,7 @@ body.dash-mode .main{padding-top:24px}
 <!-- ══ PANEL 2: MATRIZ ══ -->
 <section id="panel-matrix" class="panel">
   <div class="page-hd">
-    <div class="eyebrow" data-i18n="eyebrow_2">02 — Matriz</div>
+    <div class="eyebrow" data-i18n="eyebrow_2">Matriz</div>
     <h1 data-i18n="h1_matrix">Ingeniería de <span>menús</span></h1>
     <p class="lead" data-i18n="p_matrix">Cada plato se sitúa según su popularidad y su margen (unitario o acumulado, según el método). Las líneas marcan los umbrales que separan las cuatro categorías.</p>
   </div>
@@ -730,7 +857,7 @@ body.dash-mode .main{padding-top:24px}
 <!-- ══ PANEL 3: DASHBOARD ══ -->
 <section id="panel-dash" class="panel">
   <div class="page-hd">
-    <div class="eyebrow" data-i18n="eyebrow_3">03 — Dashboard</div>
+    <div class="eyebrow" data-i18n="eyebrow_3">Dashboard</div>
     <h1 data-i18n="h1_dash">Métricas de la <span>carta</span></h1>
     <p class="lead" data-i18n="p_dash">Ingresos, costes y margen de tu carta, y qué platos sostienen el beneficio.</p>
   </div>
@@ -740,7 +867,7 @@ body.dash-mode .main{padding-top:24px}
 <!-- ══ PANEL 4: CONSEJOS ══ -->
 <section id="panel-advice" class="panel">
   <div class="page-hd">
-    <div class="eyebrow" data-i18n="eyebrow_4">04 — Consejos</div>
+    <div class="eyebrow" data-i18n="eyebrow_4">Consejos</div>
     <h1 data-i18n="h1_adv">Consejos de <span>mejora</span></h1>
     <p class="lead" data-i18n="p_adv">Acciones concretas para cada plato, ordenadas por impacto, con simuladores para probar cambios de precio, coste y ventas.</p>
   </div>
@@ -781,7 +908,7 @@ const dict = {
     hist_meta:"{n} platos, guardado el {d}", btn_open:"Abrir", btn_delete:"Eliminar",
     t_saved:"Periodo «{p}» guardado.", t_save_stale:"Recalcula el análisis antes de guardar el periodo.", t_opened:"Periodo «{p}» abierto.", t_deleted:"Periodo eliminado.",
     confirm_overwrite:"Ya hay un periodo «{p}». ¿Sustituirlo?", confirm_open:"Se sustituirán los platos actuales por los de «{p}». ¿Continuar?",
-    step_1:"Platos", step_2:"Matriz", step_3:"Dashboard", step_4:"Consejos",
+    strip:"Margen bruto|Popularidad|Food cost|Estrellas|Vacas|Incógnitas|Perros|Kasavana y Smith|Pareto|Precio sin IVA", step_1:"Platos", step_2:"Matriz", step_3:"Dashboard", step_4:"Consejos",
     m_course:"Margen acumulado", chip_method_course:"Margen acumulado",
     hint_course:"Margen acumulado (margen u. × uds.) frente a su media. Un plato es popular si vende más del {c} de la venta media por plato.",
     set_cut:"Corte de popularidad", chip_cut:"Corte al {c}",
@@ -796,7 +923,7 @@ const dict = {
     ss_title:"Tu carta", ss_dishes:"Platos", ss_period:"Periodo", ss_method:"Método", ss_target:"Objetivo FC",
     ss_ok:"Análisis al día", ss_stale:"Cambios sin calcular", ss_none:"Sin calcular", ss_none_val:"—",
     q_up:"▲ Más margen", q_right:"Más ventas ▶", q_hint:"Pulsa una categoría para filtrar la tabla.",
-    eyebrow_1:"01 — Platos", eyebrow_2:"02 — Matriz", eyebrow_3:"03 — Dashboard", eyebrow_4:"04 — Consejos",
+    eyebrow_1:"Platos", eyebrow_2:"Matriz", eyebrow_3:"Dashboard", eyebrow_4:"Consejos",
     h1_input:"Añade tus <span>platos</span>",
     p_input:"Introduce cada plato con su precio de venta, su coste de producción y las unidades vendidas en el periodo que quieras analizar.",
     disclaimer:"El cálculo usa el margen bruto directo. No incluye costes indirectos del negocio como alquiler, personal o suministros.",
@@ -850,7 +977,7 @@ const dict = {
     leg_rev:"Ingresos", leg_cost:"Coste de producción", leg_marg:"Margen bruto",
     h1_adv:"Consejos de <span>mejora</span>",
     p_adv:"Acciones concretas para cada plato, ordenadas por impacto, con simuladores para probar cambios de precio, coste y ventas.",
-    plan_title:"Plan de acción", plan_desc:"Las tres acciones con más impacto estimado en el margen del periodo.",
+    plan_title:"Plan de acción", plan_first:"Primero", plan_desc:"Las tres acciones con más impacto estimado en el margen del periodo.",
     plan_foot:"Estimaciones con las mismas unidades vendidas salvo que la acción sea vender más. Los cambios de precio pueden afectar a la demanda.",
     plan_none:"No hay acciones con impacto positivo claro. Revisa los simuladores de cada plato.",
     act_star:"Dale la posición más visible de la carta para vender un 10 % más.",
@@ -904,7 +1031,7 @@ const dict = {
     hist_meta:"{n} dishes, saved on {d}", btn_open:"Open", btn_delete:"Delete",
     t_saved:"Period “{p}” saved.", t_save_stale:"Run the analysis again before saving the period.", t_opened:"Period “{p}” opened.", t_deleted:"Period deleted.",
     confirm_overwrite:"A period called “{p}” already exists. Replace it?", confirm_open:"Your current dishes will be replaced by “{p}”. Continue?",
-    step_1:"Dishes", step_2:"Matrix", step_3:"Dashboard", step_4:"Advice",
+    strip:"Gross margin|Popularity|Food cost|Stars|Plowhorses|Puzzles|Dogs|Kasavana & Smith|Pareto|Net price", step_1:"Dishes", step_2:"Matrix", step_3:"Dashboard", step_4:"Advice",
     m_course:"Total margin", chip_method_course:"Total margin",
     hint_course:"Total margin (unit margin × units) against its average. A dish is popular if it sells more than {c} of the average sales per dish.",
     set_cut:"Popularity cut-off", chip_cut:"{c} cut-off",
@@ -919,7 +1046,7 @@ const dict = {
     ss_title:"Your menu", ss_dishes:"Dishes", ss_period:"Period", ss_method:"Method", ss_target:"Target FC",
     ss_ok:"Analysis up to date", ss_stale:"Changes not yet run", ss_none:"Not run yet", ss_none_val:"—",
     q_up:"▲ Higher margin", q_right:"More sales ▶", q_hint:"Click a category to filter the table.",
-    eyebrow_1:"01 — Dishes", eyebrow_2:"02 — Matrix", eyebrow_3:"03 — Dashboard", eyebrow_4:"04 — Advice",
+    eyebrow_1:"Dishes", eyebrow_2:"Matrix", eyebrow_3:"Dashboard", eyebrow_4:"Advice",
     h1_input:"Add your <span>dishes</span>",
     p_input:"Enter each dish with its selling price, production cost and units sold in the period you want to analyse.",
     disclaimer:"The calculation uses direct gross margin. It does not include indirect costs such as rent, staff or utilities.",
@@ -973,7 +1100,7 @@ const dict = {
     leg_rev:"Revenue", leg_cost:"Production cost", leg_marg:"Gross margin",
     h1_adv:"Improvement <span>advice</span>",
     p_adv:"Concrete actions for each dish, sorted by impact, with simulators to test price, cost and sales changes.",
-    plan_title:"Action plan", plan_desc:"The three actions with the highest estimated impact on the period's margin.",
+    plan_title:"Action plan", plan_first:"First", plan_desc:"The three actions with the highest estimated impact on the period's margin.",
     plan_foot:"Estimates assume the same units sold unless the action is to sell more. Price changes can affect demand.",
     plan_none:"No action has a clear positive impact. Check each dish's simulator.",
     act_star:"Give it the most visible spot on the menu to sell 10 % more.",
@@ -1012,9 +1139,9 @@ const dict = {
 /* ════════════════ ESTADO ════════════════ */
 const LS_KEY = 'menuquery:v2';
 const CATS = ['star','horse','puzzle','dog'];
-const CLR = { star:'#ffca2c', horse:'#ff5757', puzzle:'#546fff', dog:'#6dbd8d' };
+const CLR = { star:'#3b82f6', horse:'#ff6b6b', puzzle:'#d99a2b', dog:'#9aa5b1' };
 // Versión oscura de cada color para texto sobre fondo claro
-const CLR_TXT = { star:'#a87f00', horse:'#d94343', puzzle:'#3e55c7', dog:'#3f8a5e' };
+const CLR_TXT = { star:'#3b82f6', horse:'#ff6b6b', puzzle:'#d99a2b', dog:'#4a6075' };
 
 let lang = 'es';
 let dishes = [];            // datos tal y como se escriben
@@ -1103,6 +1230,8 @@ function applyLang() {
     if (dict[lang][k]) el.innerHTML = dict[lang][k];
   });
   document.getElementById('setPeriod').placeholder = t('ph_period');
+  const items = t('strip').split('|').map(x => `<span>${esc(x)}</span><b>★</b>`).join('');
+  document.getElementById('strip').innerHTML = items + items;
   syncMethod();
   renderSideSummary();
 }
@@ -1529,7 +1658,7 @@ function renderMatrix() {
           </button>`).join('')}
       </div>
       <div class="quad-axis r">${t('q_right')}</div>
-      <div class="thr">
+      <div class="thr piece piece-navy">
         <div class="thr-row"><span>${t(view.acc ? 'thr_margin_acc' : 'thr_margin')}</span><span>${fmtEur(view.mThr, view.acc ? 0 : 2)}</span></div>
         <div class="thr-row"><span>${t('thr_units')}</span><span>${fmt(view.uThr, 0)} ${t('uds')}</span></div>
       </div>
@@ -1584,12 +1713,12 @@ function renderScatterChart() {
       const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
       const xPos = x.getPixelForValue(uThr), yPos = y.getPixelForValue(mThr);
       ctx.save();
-      ctx.strokeStyle = '#5c6370'; ctx.globalAlpha = .55; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = '#4a6075'; ctx.globalAlpha = .55; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
       ctx.beginPath(); ctx.moveTo(xPos, top); ctx.lineTo(xPos, bottom); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(left, yPos); ctx.lineTo(right, yPos); ctx.stroke();
       ctx.setLineDash([]); ctx.globalAlpha = 1;
       ctx.font = '600 11px "IBM Plex Mono", "Courier New", monospace';
-      ctx.fillStyle = '#5c6370';
+      ctx.fillStyle = '#4a6075';
       ctx.textAlign = 'left';
       ctx.fillText(t(view.acc ? 'thr_margin_acc' : 'thr_margin').toUpperCase() + '  ' + fmtEur(mThr, view.acc ? 0 : 2), left + 10, yPos - 8);
       ctx.save(); ctx.translate(xPos + 14, bottom - 10); ctx.rotate(-Math.PI / 2);
@@ -1612,7 +1741,7 @@ function renderScatterChart() {
       const { ctx } = chart;
       ctx.save();
       ctx.font = '400 11px "Roboto Mono", "Courier New", monospace';
-      ctx.fillStyle = '#5c6370'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#4a6075'; ctx.textAlign = 'left';
       chart.data.datasets.forEach((ds, di) => {
         chart.getDatasetMeta(di).data.forEach((pt, i) => {
           const name = ds.data[i].r.name;
@@ -1645,7 +1774,7 @@ function renderScatterChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: '#121417', padding: 14, displayColors: false, cornerRadius: 10,
+          backgroundColor: '#0a2540', padding: 14, displayColors: false, cornerRadius: 10,
           titleFont: { family: 'Merriweather', weight: '700', size: 14 },
           bodyFont: { family: 'Roboto Mono', size: 12 },
           callbacks: {
@@ -1658,9 +1787,9 @@ function renderScatterChart() {
         }
       },
       scales: {
-        x: { min: 0, suggestedMax: maxX, title: { display: true, text: t('ax_x') }, grid: { color: '#e6e3dd' }, border: { display: false },
+        x: { min: 0, suggestedMax: maxX, title: { display: true, text: t('ax_x') }, grid: { color: '#e4e6ea' }, border: { display: false },
              ticks: { callback: v => fmt(v) } },
-        y: { min: 0, suggestedMax: maxY, title: { display: true, text: t(view.acc ? 'ax_y_acc' : 'ax_y') }, grid: { color: '#e6e3dd' }, border: { display: false },
+        y: { min: 0, suggestedMax: maxY, title: { display: true, text: t(view.acc ? 'ax_y_acc' : 'ax_y') }, grid: { color: '#e4e6ea' }, border: { display: false },
              ticks: { callback: v => view.acc ? fmt(v) : fmt(v, v % 1 ? 1 : 0) } }
       }
     },
@@ -1889,7 +2018,7 @@ function renderDash() {
   if (prev) chips.push(`<span class="chip">${t('vs', { p: esc(prevName) })}</span>`);
   if (isSample) chips.push(`<span class="chip">${t('chip_sample')}</span>`);
 
-  const kc = (lbl, val, foot = '') => `<div class="kc"><div class="kc-lbl" title="${esc(lbl)}">${lbl}</div><div class="kc-val">${val}</div><div class="kc-foot">${foot || '&nbsp;'}</div></div>`;
+  const kc = (lbl, val, foot = '', cls = '') => `<div class="kc${cls}"><div class="kc-lbl" title="${esc(lbl)}">${lbl}</div><div class="kc-val">${val}</div><div class="kc-foot">${foot || '&nbsp;'}</div></div>`;
   const fcOver = rows.filter(r => r.fc > targetFC(r.section)).length;
 
 
@@ -1909,7 +2038,7 @@ function renderDash() {
       <div class="c-kpis">
         ${kc(t(settings.vat ? 'kpi_rev_net' : 'kpi_rev'), fmtEur(R, 0), delta(R, pv('R')))}
         ${kc(t('kpi_cost'), fmtEur(C, 0), delta(C, pv('C'), { goodUp: false }))}
-        ${kc(t('kpi_marg'), fmtEur(M, 0), delta(M, pv('M')))}
+        ${kc(t('kpi_marg'), fmtEur(M, 0), delta(M, pv('M')), ' piece piece-azul')}
         ${kc(t('kpi_marg_pct'), fmtPct(mPct), delta(mPct, prevMPct, { pp: true }))}
         ${kc(t('kpi_fc'), fmtPct(fcAvg), (prev ? delta(fcAvg, prevFc, { pp: true, goodUp: false }) : '') + fcState)}
         ${kc(t('kpi_vol'), fmt(U), delta(U, pv('U')) + `<span>${t('kpi_price_avg_s', { v: fmtEur(U ? R / U : 0) })}</span>`)}
@@ -1961,9 +2090,9 @@ function renderDash() {
   if (sel) sel.value = String(compareId);
   renderBars();
 
-  const tip = { backgroundColor: '#121417', cornerRadius: 8, padding: 10,
+  const tip = { backgroundColor: '#0a2540', cornerRadius: 8, padding: 10,
     titleFont: { family: 'Merriweather', weight: '700', size: 12 }, bodyFont: { family: 'Roboto Mono', size: 11 } };
-  const grid = '#e6e3dd', axis = '#5c6370';
+  const grid = '#e4e6ea', axis = '#4a6075';
   const small = { size: 10 };
 
   // Concentración del margen (Pareto)
@@ -1976,7 +2105,7 @@ function renderDash() {
       const { ctx, chartArea: { left, right }, scales: { y1 } } = chart;
       const y = y1.getPixelForValue(80);
       ctx.save();
-      ctx.strokeStyle = '#8a93a3'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+      ctx.strokeStyle = '#9aa5b1'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
       ctx.restore();
     }
@@ -1985,9 +2114,9 @@ function renderDash() {
     data: {
       labels: byM.map(r => r.name.length > 12 ? r.name.slice(0, 11) + '…' : r.name),
       datasets: [
-        { type: 'line', label: t('pareto_cum'), data: cumPct, yAxisID: 'y1', borderColor: '#121417', borderWidth: 1.5,
-          pointRadius: cumPct.map((_, i) => i === cutIdx ? 4 : 2), pointBackgroundColor: cumPct.map((_, i) => i === cutIdx ? '#121417' : '#fff'),
-          pointBorderColor: '#121417', tension: .25, order: 0 },
+        { type: 'line', label: t('pareto_cum'), data: cumPct, yAxisID: 'y1', borderColor: '#0a2540', borderWidth: 1.5,
+          pointRadius: cumPct.map((_, i) => i === cutIdx ? 4 : 2), pointBackgroundColor: cumPct.map((_, i) => i === cutIdx ? '#0a2540' : '#fff'),
+          pointBorderColor: '#0a2540', tension: .25, order: 0 },
         { type: 'bar', label: t('tog_marg'), data: byM.map(r => Math.round(r.totalMargin)), yAxisID: 'y',
           backgroundColor: byM.map((r, i) => i <= cutIdx ? CLR[r.cat] : CLR[r.cat] + '59'), borderRadius: 3, order: 1 }
       ]
@@ -2014,7 +2143,7 @@ function renderDash() {
       const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
       const xp = x.getPixelForValue(tg);
       ctx.save();
-      ctx.strokeStyle = '#121417'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0a2540'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(xp, top); ctx.lineTo(xp, bottom); ctx.stroke();
       ctx.restore();
     }
@@ -2024,7 +2153,7 @@ function renderDash() {
     data: {
       labels: byFc.map(r => r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name),
       datasets: [{ data: byFc.map(r => +(r.fc * 100).toFixed(1)),
-        backgroundColor: byFc.map(r => r.fc > targetFC(r.section) ? '#3b82f6' : '#8a93a359'), borderRadius: 3, barThickness: 12 }]
+        backgroundColor: byFc.map(r => r.fc > targetFC(r.section) ? '#3b82f6' : '#9aa5b166'), borderRadius: 3, barThickness: 12 }]
     },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
@@ -2034,7 +2163,7 @@ function renderDash() {
       scales: {
         x: { min: 0, suggestedMax: Math.max(tg * 1.4, ...byFc.map(r => r.fc * 100 + 5)), grid: { color: grid }, border: { display: false },
              ticks: { font: small, color: axis, callback: v => fmtPct(v, 0) } },
-        y: { grid: { display: false }, border: { color: grid }, ticks: { font: { family: '"Roboto Mono", "Courier New", monospace', size: 11 }, color: '#121417' } }
+        y: { grid: { display: false }, border: { color: grid }, ticks: { font: { family: '"Roboto Mono", "Courier New", monospace', size: 11 }, color: '#0a2540' } }
       }
     },
     plugins: [targetLine]
@@ -2055,7 +2184,7 @@ function renderBars() {
   const max = sorted.length ? sorted[0][key] : 0;
   area.innerHTML = sorted.map((r, i) => `
     <div class="rank-row">
-      <span class="rank-n">${String(i + 1).padStart(2, '0')}</span>
+      <span class="rank-n">${i + 1}</span>
       <span class="rank-name" title="${esc(r.name)}"><span class="dot d-${r.cat}"></span><span>${esc(r.name)}</span></span>
       <span class="rank-val">${f(r[key])}</span>
       <div class="bar-track"><div class="bar-fill" style="width:${max > 0 ? Math.max(1, r[key] / max * 100) : 0}%;background:${CLR[r.cat]}"></div></div>
@@ -2103,15 +2232,15 @@ function renderAdvice() {
   <div class="plan-hd"><span class="acc" aria-hidden="true">★</span><h2 class="section-title">${t('plan_title')}</h2></div>
   <p class="section-desc">${t('plan_desc')}</p>
   ${ops.length ? `<div class="plan">${ops.map((o, i) => `
-    <div class="plan-item">
-      <div class="plan-top"><span class="plan-n">${String(i + 1).padStart(2, '0')}</span><span class="plan-gain">+${fmtEur(o.gain, 0)}</span></div>
+    <div class="plan-item${i === 0 ? ' piece piece-azul' : ''}">
+      <div class="plan-top"><span class="plan-n">${i === 0 ? t('plan_first') : ''}</span><span class="plan-gain">+${fmtEur(o.gain, 0)}</span></div>
       <div class="plan-dish">${esc(o.r.name)}</div>
       <div class="plan-act">${o.act}</div>
     </div>`).join('')}</div>
     <p class="plan-foot">${t('plan_foot')}</p>` : `<div class="card" style="padding:28px"><p class="section-desc" style="margin:0">${t('plan_none')}</p></div>`}
   <nav class="adv-jump seg" aria-label="${esc(t('th_cat'))}">${jump}</nav>`;
 
-  const head = (k, title) => `<div class="adv-section" id="adv-${k}"><h2 class="adv-title"><span class="dot d-${k}"></span>${title}</h2>`;
+  const head = (k, title) => `<div class="adv-section" id="adv-${k}"><h2 class="adv-title"><span class="acc">★</span>${title}</h2>`;
   const card = (r, text, sim) => `
     <div class="adv-card">
       <div>
@@ -2266,7 +2395,7 @@ function simPuzzle(id, units) {
 if (window.Chart) {
   Chart.defaults.font.family = '"IBM Plex Mono", "Courier New", monospace';
   Chart.defaults.font.size = 12;
-  Chart.defaults.color = '#5c6370';
+  Chart.defaults.color = '#4a6075';
 }
 
 loadPeriods();
